@@ -1,0 +1,584 @@
+[
+  {
+    "version": "1.4.17",
+    "date": "2026-12-25",
+    "commits": [],
+    "changes": [
+      "의견 보내기를 구글 설문으로 변경"
+    ],
+    "changesEn": [
+      "Feedback now opens a Google Form"
+    ]
+  },
+  {
+    "version": "1.4.16",
+    "date": "2026-12-25",
+    "commits": [],
+    "changes": [
+      "편집 창이 좁을 때 오른쪽 위 버튼을 아이콘으로 표시",
+      "녹화 바의 남은 시간이 가려지던 문제 수정",
+      "영어 화면의 글자 잘림 수정",
+      "업데이트 내역 문구 정리"
+    ],
+    "changesEn": [
+      "Top right editor buttons shown as icons in narrow windows",
+      "Fixed the time left being covered on the recording bar",
+      "Fixed cut-off English text",
+      "Shorter release notes"
+    ]
+  },
+  {
+    "version": "1.4.15",
+    "date": "2026-12-25",
+    "commits": [],
+    "changes": [
+      "영어 지원",
+      "사진용 정밀 화질 개선 추가",
+      "기본 화질 개선을 더 또렷하게 개선",
+      "업데이트 내역 화면 개선",
+      "메뉴, 입력 칸, 달력 디자인 통일"
+    ],
+    "changesEn": [
+      "English support",
+      "Detailed photo enhancement added",
+      "Sharper standard enhancement",
+      "Redesigned release notes",
+      "Consistent design for menus, input boxes and the date picker"
+    ]
+  },
+  {
+    "version": "1.4.14",
+    "date": "2026-12-25",
+    "commits": [],
+    "changes": [
+      "첫 실행 사용 안내 추가",
+      "이미지를 JPG로도 저장하도록 개선",
+      "오류 기록 복사 버튼 추가",
+      "개인정보 처리방침 보기 추가"
+    ],
+    "changesEn": [
+      "First-run guide added",
+      "Images can be saved as JPG",
+      "Copy error log button added",
+      "Privacy policy link added"
+    ]
+  },
+  {
+    "version": "1.4.13",
+    "date": "2026-12-24",
+    "commits": [],
+    "changes": [
+      "이미지를 자르거나 바꿔도 원본을 캡처 기록에 유지",
+      "자동 저장 시 편집본을 별도 파일로 저장",
+      "영역 선택의 [자르기]를 [영역만 남기기]로 변경",
+      "편집 창 오른쪽 위 버튼 크기 통일"
+    ],
+    "changesEn": [
+      "Originals stay in your history after cropping or other image changes",
+      "Automatic saving keeps edited versions as separate files",
+      "[Crop] in the area tool renamed to [Keep area]",
+      "Consistent button sizes at the top right of the editor"
+    ]
+  },
+  {
+    "version": "1.4.12",
+    "date": "2026-12-23",
+    "commits": [],
+    "changes": [
+      "배경 제거를 확인 창 없이 바로 시작하도록 개선",
+      "화질 개선 후에도 편집 화면의 이미지 크기 유지",
+      "배경 제거와 화질 개선 버튼을 아이콘으로 변경"
+    ],
+    "changesEn": [
+      "Background removal starts without asking each time",
+      "Enhanced images keep their size in the editor",
+      "Background removal and enhance buttons are now icons"
+    ]
+  },
+  {
+    "version": "1.4.11",
+    "date": "2026-12-23",
+    "commits": [],
+    "changes": [
+      "편집 창 상단에 배경 제거와 화질 개선 버튼 추가",
+      "오른쪽 클릭 메뉴에 배경 제거와 화질 개선 추가"
+    ]
+  },
+  {
+    "version": "1.4.10",
+    "date": "2026-12-23",
+    "commits": [],
+    "changes": [
+      "배경 제거 추가",
+      "2배, 4배 화질 개선 추가"
+    ]
+  },
+  {
+    "version": "1.4.9",
+    "date": "2026-12-22",
+    "commits": [],
+    "changes": [
+      "이미지를 화면 위에 고정하는 기능 추가 (Ctrl+P)",
+      "고정한 이미지의 크기와 투명도 조절 추가",
+      "이미지 크기 변경 추가 (Ctrl+R)"
+    ]
+  },
+  {
+    "version": "1.4.8",
+    "date": "2026-12-22",
+    "commits": [],
+    "changes": [
+      "이미지 이어 붙이기 추가",
+      "세로, 가로, 두 열 배치와 간격, 배경 설정 추가"
+    ]
+  },
+  {
+    "version": "1.4.7",
+    "date": "2026-12-22",
+    "commits": [],
+    "changes": [
+      "자주 쓰는 도형 스타일 저장 추가",
+      "서식 복사와 붙여넣기 추가 (Ctrl+Alt+C, Ctrl+Alt+V)",
+      "큰 이미지 편집 속도 개선",
+      "편집과 동영상 녹화의 메모리 사용량 개선"
+    ]
+  },
+  {
+    "version": "1.4.5",
+    "date": "2026-12-20",
+    "commits": [],
+    "changes": [
+      "캔버스 여백 늘리기 추가",
+      "새 캔버스 만들기 추가 (Ctrl+N)",
+      "캔버스 배경색과 불투명도 선택 추가"
+    ]
+  },
+  {
+    "version": "1.4.4",
+    "date": "2026-12-20",
+    "commits": [],
+    "changes": [
+      "Shift로 선과 화살표 각도 맞추기 추가",
+      "Shift로 펜과 형광펜 직선 그리기 추가",
+      "Ctrl+클릭으로 여러 객체 선택 추가",
+      "객체 복제 추가 (Ctrl+D)",
+      "객체 정렬과 간격 맞추기 추가",
+      "객체 이동 시 안내선 추가",
+      "방향키로 객체 이동 개선"
+    ]
+  },
+  {
+    "version": "1.4.3",
+    "date": "2026-12-20",
+    "commits": [],
+    "changes": [
+      "복사, 저장, 완료 버튼 위치 고정",
+      "툴바 단축키 표시 설정 추가",
+      "도형 메뉴와 채우기, 테두리 색상 선택 개선",
+      "글자 크기 직접 입력 추가"
+    ]
+  },
+  {
+    "version": "1.4.2",
+    "date": "2026-12-20",
+    "commits": [],
+    "changes": [
+      "캡처 영역 이동과 크기 조정 추가",
+      "직전 영역 다시 캡처 추가 (Ctrl+PrtSc)",
+      "3초, 5초, 10초 지연 캡처 추가"
+    ]
+  },
+  {
+    "version": "1.4.1",
+    "date": "2026-12-20",
+    "commits": [],
+    "changes": [
+      "완료, 복사, 저장 버튼 설명 추가",
+      "편집 도구와 저장 오류 안내 문구 개선"
+    ]
+  },
+  {
+    "version": "1.4.0",
+    "date": "2026-12-19",
+    "commits": [],
+    "changes": [
+      "전체 이미지 복사와 저장 단축키 추가 (Ctrl+Shift+C, Ctrl+Shift+S)",
+      "완료 후에도 직접 복사한 내용을 클립보드에 유지",
+      "저장하지 않은 편집본을 닫기 전 확인 추가"
+    ]
+  },
+  {
+    "version": "1.3.3",
+    "date": "2026-12-19",
+    "commits": [],
+    "changes": [
+      "앱 제거 시 삭제할 데이터 선택 추가",
+      "앱을 제거해도 저장한 이미지와 영상 유지"
+    ]
+  },
+  {
+    "version": "1.3.2",
+    "date": "2026-12-19",
+    "commits": [],
+    "changes": [
+      "확인 창과 알림 디자인 통일"
+    ]
+  },
+  {
+    "version": "1.3.1",
+    "date": "2026-12-19",
+    "commits": [],
+    "changes": [
+      "캡처 기록의 개수와 용량 표시 추가",
+      "종류별, 날짜별 기록 찾기 추가",
+      "기록 한 번에 삭제 추가",
+      "오래된 기록 자동 정리 추가"
+    ]
+  },
+  {
+    "version": "1.3.0",
+    "date": "2026-12-18",
+    "commits": [],
+    "changes": [
+      "자동 저장, 자동 복사, 기록 보관 설정 추가"
+    ]
+  },
+  {
+    "version": "1.2.33",
+    "date": "2026-12-17",
+    "commits": [],
+    "changes": [
+      "투명 PNG 편집과 저장 지원"
+    ]
+  },
+  {
+    "version": "1.2.32",
+    "date": "2026-12-16",
+    "commits": [],
+    "changes": [
+      "이미지 파일 열기 추가 (Ctrl+O)",
+      "편집본을 별도 PNG로 자동 저장"
+    ]
+  },
+  {
+    "version": "1.2.31",
+    "date": "2026-12-16",
+    "commits": [],
+    "changes": [
+      "캡처 위에 이미지 파일 추가 지원",
+      "여러 이미지 한 번에 추가 지원"
+    ]
+  },
+  {
+    "version": "1.2.30",
+    "date": "2026-12-16",
+    "commits": [],
+    "changes": [
+      "도형에 말풍선 꼬리 추가",
+      "마우스 휠 확대와 축소 추가",
+      "주변을 어둡게 하는 딤드 추가"
+    ]
+  },
+  {
+    "version": "1.2.29",
+    "date": "2026-12-16",
+    "commits": [],
+    "changes": [
+      "도형 채우기와 테두리 색상 바로 변경 추가",
+      "불투명도 조절 추가",
+      "도형 겹침 순서 조절 추가"
+    ]
+  },
+  {
+    "version": "1.2.28",
+    "date": "2026-12-16",
+    "commits": [],
+    "changes": [
+      "테두리와 채우기 색상 각각 조절 추가",
+      "이미지 전체에 사각형 그리기 추가",
+      "겹친 객체 선택 추가 (Alt+클릭)",
+      "도형을 잇는 직선, L자형, 곡선 연결선 추가",
+      "선 끝 모양 선택 추가"
+    ]
+  },
+  {
+    "version": "1.2.27",
+    "date": "2026-12-15",
+    "commits": [],
+    "changes": [
+      "저장 폴더 변경 시 멈춤 수정",
+      "설정 저장 실패 수정",
+      "이모지 메뉴 잘림 수정"
+    ]
+  },
+  {
+    "version": "1.2.26",
+    "date": "2026-12-15",
+    "commits": [],
+    "changes": [
+      "한글 자간과 툴바 버튼 간격 개선",
+      "설정 창에 캡처와 기록 단축키 표시"
+    ]
+  },
+  {
+    "version": "1.2.25",
+    "date": "2026-12-15",
+    "commits": [],
+    "changes": [
+      "툴바 글자 크기와 버튼 정렬 개선",
+      "편집 창과 트레이의 설정 창 통일",
+      "저장 파일 이름 미리보기 추가"
+    ]
+  },
+  {
+    "version": "1.2.24",
+    "date": "2026-12-15",
+    "commits": [],
+    "changes": [
+      "이모지 스티커 300개 추가"
+    ]
+  },
+  {
+    "version": "1.2.23",
+    "date": "2026-12-15",
+    "commits": [],
+    "changes": [
+      "GIF 편집 창에 크롭 버튼 추가"
+    ]
+  },
+  {
+    "version": "1.2.22",
+    "date": "2026-12-15",
+    "commits": [],
+    "changes": [
+      "자동 업데이트 안정성 개선",
+      "업데이트 실패 시 복구 버튼 추가"
+    ]
+  },
+  {
+    "version": "1.2.21",
+    "date": "2026-12-15",
+    "commits": [],
+    "changes": [
+      "GIF 화면 크롭 추가",
+      "GIF 저장 후 원본 다시 편집 지원",
+      "GIF 편집 창에 저장 폴더 열기 추가"
+    ]
+  },
+  {
+    "version": "1.2.20",
+    "date": "2026-12-13",
+    "commits": [],
+    "changes": [
+      "자주 쓰는 캡처와 녹화 영역 저장 추가",
+      "저장한 영역이 앱 창을 따라 이동하도록 개선"
+    ]
+  },
+  {
+    "version": "1.2.19",
+    "date": "2026-12-13",
+    "commits": [],
+    "changes": [
+      "MP4 [높음] 화질 개선",
+      "편집 창이 보이지 않던 문제 수정"
+    ]
+  },
+  {
+    "version": "1.2.18",
+    "date": "2026-12-13",
+    "commits": [],
+    "changes": [
+      "트레이에 편집 창 열기 메뉴 복구"
+    ]
+  },
+  {
+    "version": "1.2.17",
+    "date": "2026-12-11",
+    "commits": [],
+    "changes": [
+      "캡처와 기록 단축키 변경 추가",
+      "Win+Shift+S 지원",
+      "트레이에 편집 창 열기 추가",
+      "편집 창 기록 스크롤 막대 개선",
+      "ZIP 실행본에서 업데이트 확인 지원"
+    ]
+  },
+  {
+    "version": "1.2.16",
+    "date": "2026-12-11",
+    "commits": [],
+    "changes": [
+      "MP4 녹화에 앱 소리, PC 소리 선택 추가",
+      "MP4 녹화에 마이크 소리 추가",
+      "업데이트하고 다시 시작 버튼 추가"
+    ]
+  },
+  {
+    "version": "1.2.15",
+    "date": "2026-12-10",
+    "commits": [],
+    "changes": [
+      "모자이크와 블러 추가",
+      "선택 영역 바깥쪽 가리기 추가",
+      "가림 강도 조절 추가",
+      "네온 강조선 추가"
+    ]
+  },
+  {
+    "version": "1.2.10",
+    "date": "2026-11-28",
+    "commits": [],
+    "changes": [
+      "캡처 기록 삭제 버튼 추가"
+    ]
+  },
+  {
+    "version": "1.2.9",
+    "date": "2026-11-28",
+    "commits": [],
+    "changes": [
+      "여러 객체 크기 한 번에 조절 추가"
+    ]
+  },
+  {
+    "version": "1.2.8",
+    "date": "2026-11-28",
+    "commits": [],
+    "changes": [
+      "객체 선택 도구 추가 (V)",
+      "여러 객체 복사와 붙여넣기 추가"
+    ]
+  },
+  {
+    "version": "1.2.7",
+    "date": "2026-11-22",
+    "commits": [],
+    "changes": [
+      "말풍선에 바로 글자 입력 추가",
+      "말풍선 꼬리 위치와 폭 조절 추가"
+    ]
+  },
+  {
+    "version": "1.2.6",
+    "date": "2026-11-13",
+    "commits": [],
+    "changes": [
+      "저장 파일 이름 방식 선택 추가"
+    ]
+  },
+  {
+    "version": "1.2.5",
+    "date": "2026-11-10",
+    "commits": [],
+    "changes": [
+      "업데이트 내역 보기 추가"
+    ]
+  },
+  {
+    "version": "1.2.4",
+    "date": "2026-11-10",
+    "commits": [],
+    "changes": [
+      "번호 배지 위치 이동 추가"
+    ]
+  },
+  {
+    "version": "1.2.3",
+    "date": "2026-11-10",
+    "commits": [],
+    "changes": [
+      "파일 이름에 앱 이름, 날짜, 시간 적용",
+      "도구 메뉴 자동 접기 추가"
+    ]
+  },
+  {
+    "version": "1.2.2",
+    "date": "2026-11-03",
+    "commits": [
+      "e12fa3d"
+    ],
+    "changes": [
+      "앱에서 의견 보내기 추가"
+    ]
+  },
+  {
+    "version": "1.2.1",
+    "date": "2026-11-03",
+    "commits": [
+      "4224a92"
+    ],
+    "changes": [
+      "편집 창에 설정 메뉴 추가",
+      "[이거 고쳐주세요!] 메뉴 추가"
+    ]
+  },
+  {
+    "version": "1.2.0",
+    "date": "2026-11-03",
+    "commits": [
+      "a25ddbe",
+      "d38121c"
+    ],
+    "changes": [
+      "자동 업데이트 추가",
+      "이메일로 의견 보내기 추가"
+    ]
+  },
+  {
+    "version": "1.1.4",
+    "date": "2026-11-03",
+    "commits": [
+      "ae24efc"
+    ],
+    "changes": [
+      "사각형, 둥근 사각형, 원 도형 추가",
+      "맞춤 색상과 스포이드 추가",
+      "번호 직접 수정 추가",
+      "박스 크기 조절 추가"
+    ]
+  },
+  {
+    "version": "1.0.4",
+    "date": "2026-11-02",
+    "commits": [
+      "1259190"
+    ],
+    "changes": [
+      "편집 창에 저장 폴더 열기 추가"
+    ]
+  },
+  {
+    "version": "1.0.3",
+    "date": "2026-10-26",
+    "commits": [
+      "1d82d29"
+    ],
+    "changes": [
+      "편집 창 위치와 크기 유지"
+    ]
+  },
+  {
+    "version": "1.0.2",
+    "date": "2026-10-16",
+    "commits": [
+      "ce820f3"
+    ],
+    "changes": [
+      "새로 캡처하면 이전 편집 창을 닫도록 개선"
+    ]
+  },
+  {
+    "version": "1.0.0",
+    "date": "2026-10-08",
+    "commits": [
+      "c366c73",
+      "153e9c8"
+    ],
+    "changes": [
+      "화면, 영역, 창 캡처",
+      "GIF, MP4 녹화",
+      "이미지 편집과 캡처 기록",
+      "영역 복사, 저장, 자르기, 강조"
+    ]
+  }
+]

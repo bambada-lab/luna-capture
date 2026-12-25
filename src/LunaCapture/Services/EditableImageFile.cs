@@ -1,0 +1,35 @@
+using LunaCapture.Graphics;
+using LunaCapture.Interop;
+
+namespace LunaCapture.Services;
+
+/// <summary>파일을 캔버스로 열 때만 사용한다. 삽입하는 그림은 투명도를 그대로 유지한다.</summary>
+internal static class EditableImageFile
+{
+    public static PixelImage? Load(string path) => GdiPlus.LoadImage(path, Editor.ObjectTransfer.MaxImagePixels);
+
+    public static string CopyName(string sourceName)
+    {
+        string stem = Path.GetFileNameWithoutExtension(sourceName);
+        if (stem.Length > 220) stem = stem[..(char.IsHighSurrogate(stem[219]) ? 219 : 220)];
+        return T(stem + "_편집본.png", stem + "_edited.png");
+    }
+
+    // 같은 이름의 작업물이나 원본이 저장 폴더에 있어도 덮어쓰지 않는다.
+    public static string SaveCopy(PixelImage image, string folder, string sourceName) =>
+        SaveNew(image, folder, CopyName(sourceName));
+
+    public static string SaveNew(PixelImage image, string folder, string name)
+    {
+        Directory.CreateDirectory(folder);
+        for (int i = 1; ; i++)
+        {
+            string path = Path.Combine(folder, i == 1 ? name : $"{Path.GetFileNameWithoutExtension(name)} ({i}).png");
+            if (File.Exists(path)) continue;
+            using var batch = new FileWriteBatch();
+            batch.Stage(path, stream => PngEncoder.Write(image, stream));
+            try { batch.Commit(overwrite: false); return path; }
+            catch (IOException) when (File.Exists(path)) { }
+        }
+    }
+}

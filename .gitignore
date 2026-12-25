@@ -1,0 +1,8 @@
+﻿bin/
+obj/
+.vs/
+*.user
+build/
+dist/
+배포/
+/LunaCapture.exe
