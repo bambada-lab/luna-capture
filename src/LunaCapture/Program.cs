@@ -661,6 +661,7 @@ internal static unsafe class Program
         const int ERROR_ALREADY_EXISTS = 183;
         if (mutex == 0 || Marshal.GetLastPInvokeError() == ERROR_ALREADY_EXISTS)
         {
+            if (LunaCapture.Services.Installer.ShowRunningGuide()) { GdiPlus.Shutdown(); return; }
             LunaPopup.Alert(0, LunaCapture.Services.StorePackage.IsPackaged && LunaCapture.Services.Installer.IsInstalled
                 ? T("예전에 설치한 LunaCapture가 실행 중이에요.\n트레이에서 종료한 뒤 다시 열어 주세요.", "An older installed copy of LunaCapture is running.\nQuit it from the tray, then open this one again.")
                 : T("LunaCapture가 이미 실행 중입니다.\n트레이 아이콘을 확인하세요.", "LunaCapture is already running.\nLook for its icon in the tray."), "LunaCapture");

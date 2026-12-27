@@ -11,10 +11,13 @@ internal static unsafe class RecordingSelfTest
         try
         {
             VerifyTimeline();
+            VerifySizes();
             string directory = Path.GetDirectoryName(Path.GetFullPath(result))!;
             VerifyMp4(Path.Combine(directory, "with-sound.mp4"), new AudioTimeline());
             VerifyMp4(Path.Combine(directory, "without-sound.mp4"), null);
-            File.WriteAllText(result, "PASS: pause mapping and MP4 with/without AAC\n");
+            var (wide, high) = RecordOptions.ScaledSize(new RECT(0, 0, 5120, 2160), 1, 25);
+            VerifyMp4(Path.Combine(directory, "5k.mp4"), null, wide, high);
+            File.WriteAllText(result, "PASS: pause mapping and MP4 with/without AAC and 5K\n");
             MF.Check(MF.CoInitializeEx(0, MF.COINIT_MULTITHREADED), "COM 시작");
             try
             {
@@ -46,9 +49,29 @@ internal static unsafe class RecordingSelfTest
             throw new InvalidOperationException("누적 일시정지 시간이 맞지 않아요.");
     }
 
-    static void VerifyMp4(string path, AudioTimeline? timeline)
+    static void VerifySizes()
     {
-        using var frame = new GdiSurface(256, 144);
+        static (int w, int h) Size(int w, int h, float scale = 1, int fps = 30) => RecordOptions.ScaledSize(new RECT(0, 0, w, h), scale, fps);
+        foreach (var (w, h) in new[] { (1920, 1080), (3840, 2160), (3840, 2400), (5120, 1440), (2160, 3840), (4096, 2304) })
+            if (Size(w, h) != (w, h)) throw new InvalidOperationException($"{w}×{h} 녹화 크기가 바뀌었어요.");
+        if (Size(3840, 2160, fps: 60) != (3840, 2160) || Size(5120, 1440, fps: 60) != (5120, 1440))
+            throw new InvalidOperationException("60프레임 녹화 크기가 바뀌었어요.");
+        foreach (int fps in VideoPlanner.FpsOptions)
+        foreach (var (w, h) in new[] { (5120, 2160), (5120, 2880), (2880, 5120), (7680, 4320), (12000, 1440) })
+        {
+            var (fw, fh) = Size(w, h, fps: fps);
+            int max = RecordOptions.MaxVideoBlocks(fps);
+            if (fw % 2 != 0 || fh % 2 != 0 || (fw + 15) / 16 * ((fh + 15) / 16) > max ||
+                (long)fw * fh < 0.95 * max * 256 || Math.Abs(fw / (double)fh * h / w - 1) > 0.005)
+                throw new InvalidOperationException($"{w}×{h}을 줄인 크기 {fw}×{fh}이 맞지 않아요.");
+        }
+        if (Size(5120, 2160, 0.5f) != (2560, 1080) || RecordOptions.ScaledSize(new RECT(0, 0, 5120, 2160), 1) != (5120, 2160))
+            throw new InvalidOperationException("줄일 필요가 없는 녹화 크기가 바뀌었어요.");
+    }
+
+    static void VerifyMp4(string path, AudioTimeline? timeline, int width = 256, int height = 144)
+    {
+        using var frame = new GdiSurface(width, height);
         new Span<byte>(frame.Bits, frame.Stride * frame.Height).Clear();
         using (var sink = new Mp4Sink(path, frame.Width, frame.Height,
             new RecordOptions { Fps = 25, BitrateBps = 500_000 }, timeline))

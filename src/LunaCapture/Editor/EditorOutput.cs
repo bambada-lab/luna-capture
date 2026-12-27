@@ -55,6 +55,9 @@ internal sealed class EditorOutput
         }
     }
 
+    public string SaveNew(PixelImage image, string folder, string name) =>
+        _saved = Path.GetFullPath(EditableImageFile.SaveNew(image, folder, name));
+
     public string CompletionTip(bool needsOutput, bool newInput, bool editing)
     {
         var settings = AppSettings.Current;

@@ -7,6 +7,8 @@ internal static unsafe class ClipboardService
 {
     internal const int MaxObjectBytes = 64 * 1024 * 1024;
     static readonly uint ObjectFormat = User32.RegisterClipboardFormatW("LunaCapture.EditableObjects.v1");
+    static readonly uint PngFormat = User32.RegisterClipboardFormatW("PNG");
+    const uint CF_BITMAP = 2, CF_DIBV5 = 17;
     public static bool HasObjects => ObjectFormat != 0 && User32.IsClipboardFormatAvailable(ObjectFormat) != 0;
     /// <summary>
     /// 파일 자체를 클립보드에 넣는다 (탐색기에서 Ctrl+C 한 것과 같음).
@@ -44,42 +46,57 @@ internal static unsafe class ClipboardService
         return SetData(owner, 13 /* CF_UNICODETEXT */, mem);
     }
 
-    static bool SetData(nint owner, uint format, nint mem, byte[]? objects = null)
+    static nint Copy(ReadOnlySpan<byte> bytes)
     {
-        nint objectMemory = 0;
+        nint mem = Kernel32.GlobalAlloc(Win.GMEM_MOVEABLE, (nuint)bytes.Length);
+        if (mem == 0) return 0;
+        void* p = Kernel32.GlobalLock(mem);
+        if (p == null) { Kernel32.GlobalFree(mem); return 0; }
+        bytes.CopyTo(new Span<byte>(p, bytes.Length));
+        Kernel32.GlobalUnlock(mem);
+        return mem;
+    }
+
+    static bool SetData(nint owner, uint format, nint mem, byte[]? objects = null) => SetData(owner, [(format, mem)], objects);
+
+    /// <summary>앞에 있는 형식부터 넣는다. 넘긴 메모리는 실패해도 여기서 정리한다.</summary>
+    static bool SetData(nint owner, List<(uint Format, nint Memory)> data, byte[]? objects = null)
+    {
+        static void Release(uint format, nint memory)
+        {
+            if (memory == 0) return;
+            if (format == CF_BITMAP) Gdi32.DeleteObject(memory); else Kernel32.GlobalFree(memory);
+        }
+        void Free() { foreach (var (format, memory) in data) Release(format, memory); }
+        if (data.Exists(d => d.Memory == 0)) { Free(); return false; }
         if (objects != null)
         {
-            if (ObjectFormat == 0 || objects.Length > MaxObjectBytes) { Kernel32.GlobalFree(mem); return false; }
-            objectMemory = Kernel32.GlobalAlloc(Win.GMEM_MOVEABLE, (nuint)(objects.Length + 4));
-            if (objectMemory == 0) { Kernel32.GlobalFree(mem); return false; }
-            byte* destination = (byte*)Kernel32.GlobalLock(objectMemory);
-            if (destination == null) { Kernel32.GlobalFree(mem); Kernel32.GlobalFree(objectMemory); return false; }
+            if (ObjectFormat == 0 || objects.Length > MaxObjectBytes) { Free(); return false; }
+            nint objectMemory = Kernel32.GlobalAlloc(Win.GMEM_MOVEABLE, (nuint)(objects.Length + 4));
+            byte* destination = objectMemory == 0 ? null : (byte*)Kernel32.GlobalLock(objectMemory);
+            if (destination == null) { if (objectMemory != 0) Kernel32.GlobalFree(objectMemory); Free(); return false; }
             *(int*)destination = objects.Length;
             objects.CopyTo(new Span<byte>(destination + 4, objects.Length));
             Kernel32.GlobalUnlock(objectMemory);
+            data.Add((ObjectFormat, objectMemory));
         }
         for (int i = 0; i < 10; i++)
         {
             if (User32.OpenClipboard(owner) != 0)
             {
-                if (User32.EmptyClipboard() == 0)
+                bool ok = User32.EmptyClipboard() != 0;
+                if (!ok) Free();
+                else
                 {
-                    User32.CloseClipboard();
-                    Kernel32.GlobalFree(mem);
-                    if (objectMemory != 0) Kernel32.GlobalFree(objectMemory);
-                    return false;
+                    foreach (var (format, memory) in data)
+                        if (User32.SetClipboardData(format, memory) == 0) { Release(format, memory); ok = false; }
                 }
-                bool ok = User32.SetClipboardData(format, mem) != 0;
-                bool objectOk = objectMemory == 0 || User32.SetClipboardData(ObjectFormat, objectMemory) != 0;
                 User32.CloseClipboard();
-                if (!ok) Kernel32.GlobalFree(mem);
-                if (!objectOk) Kernel32.GlobalFree(objectMemory);
-                return ok && objectOk;
+                return ok;
             }
             Thread.Sleep(20);
         }
-        Kernel32.GlobalFree(mem);
-        if (objectMemory != 0) Kernel32.GlobalFree(objectMemory);
+        Free();
         return false;
     }
 
@@ -110,7 +127,7 @@ internal static unsafe class ClipboardService
         finally { User32.CloseClipboard(); }
     }
 
-    /// <summary>이미지를 CF_DIB(32bpp, bottom-up)로 클립보드에 넣는다.</summary>
+    /// <summary>이미지를 클립보드에 넣는다. 형식은 <see cref="SetObjectImage"/> 참고.</summary>
     public static bool SetImage(nint owner, PixelImage img, bool preserveObjects = false)
     {
         byte[]? objects = preserveObjects ? GetObjects(owner) : null;
@@ -118,38 +135,97 @@ internal static unsafe class ClipboardService
         return SetObjectImage(owner, img, objects);
     }
 
+    /// <summary>
+    /// 불투명한 이미지는 CF_DIB만 넣는다. 투명한 이미지는 PNG와 CF_DIBV5에 투명도를 남기고,
+    /// 투명도를 모르는 프로그램이 읽는 CF_DIB와 CF_BITMAP은 흰색 위에 합친다. 그대로 두면 배경이 검게 붙는다.
+    /// </summary>
     public static bool SetObjectImage(nint owner, PixelImage img, byte[]? objects)
     {
-        int headerSize = sizeof(BITMAPINFOHEADER);
+        var data = new List<(uint, nint)>();
+        bool transparent = img.HasTransparency();
+        if (transparent)
+        {
+            // PNG를 만들지 못해도 나머지 형식으로 붙여넣을 수 있다.
+            try
+            {
+                using var png = new MemoryStream();
+                PngEncoder.Write(img, png);
+                nint memory = PngFormat == 0 ? 0 : Copy(png.GetBuffer().AsSpan(0, (int)png.Length));
+                if (memory != 0) data.Add((PngFormat, memory));
+            }
+            catch (Exception ex) { Log.Error(ex); }
+        }
+        nint dib = Dib(img, alpha: false, onWhite: transparent);
+        data.Add((Win.CF_DIB, dib));
+        if (transparent)
+        {
+            data.Add((CF_DIBV5, Dib(img, alpha: true)));
+            // 비워 두면 Windows가 CF_DIBV5에서 투명도를 버리고 CF_BITMAP을 만들어 배경이 검게 된다.
+            nint bitmap = dib == 0 ? 0 : Bitmap(dib);
+            if (bitmap != 0) data.Add((CF_BITMAP, bitmap));
+        }
+
+        // 다른 프로그램이 클립보드를 잡고 있을 수 있어 SetData가 몇 번 재시도한다.
+        return SetData(owner, data, objects);
+    }
+
+    static nint Bitmap(nint dib)
+    {
+        byte* p = (byte*)Kernel32.GlobalLock(dib);
+        nint screen = User32.GetDC(0);
+        try { return Gdi32.CreateDIBitmap(screen, (BITMAPINFOHEADER*)p, 4 /* CBM_INIT */, p + sizeof(BITMAPINFOHEADER), (BITMAPINFOHEADER*)p, 0); }
+        finally { User32.ReleaseDC(0, screen); Kernel32.GlobalUnlock(dib); }
+    }
+
+    /// <summary>32bpp bottom-up DIB (가장 호환성 좋음). alpha면 투명도 자리를 밝힌 V5 헤더를 쓴다.</summary>
+    internal static nint Dib(PixelImage img, bool alpha, bool onWhite = false)
+    {
+        int headerSize = alpha ? 124 /* BITMAPV5HEADER */ : sizeof(BITMAPINFOHEADER);
         int pixelBytes = img.Stride * img.Height;
-        nint mem = Kernel32.GlobalAlloc(Win.GMEM_MOVEABLE, (nuint)(headerSize + pixelBytes));
-        if (mem == 0) return false;
+        nint mem = Kernel32.GlobalAlloc(Win.GMEM_MOVEABLE | 0x0040 /* GMEM_ZEROINIT */, (nuint)(headerSize + pixelBytes));
+        if (mem == 0) return 0;
 
         byte* p = (byte*)Kernel32.GlobalLock(mem);
-        if (p == null) { Kernel32.GlobalFree(mem); return false; }
+        if (p == null) { Kernel32.GlobalFree(mem); return 0; }
         *(BITMAPINFOHEADER*)p = new BITMAPINFOHEADER
         {
             biSize = (uint)headerSize,
             biWidth = img.Width,
-            biHeight = img.Height, // bottom-up (가장 호환성 좋음)
+            biHeight = img.Height,
             biPlanes = 1,
             biBitCount = 32,
+            biCompression = alpha ? 3u /* BI_BITFIELDS */ : 0,
             biSizeImage = (uint)pixelBytes,
         };
+        if (alpha)
+        {
+            *(uint*)(p + 40) = 0x00FF0000;
+            *(uint*)(p + 44) = 0x0000FF00;
+            *(uint*)(p + 48) = 0x000000FF;
+            *(uint*)(p + 52) = 0xFF000000;
+            *(uint*)(p + 56) = 0x73524742; // LCS_sRGB
+            *(uint*)(p + 108) = 4;         // LCS_GM_IMAGES
+        }
         fixed (byte* src = img.Bgra)
         {
             byte* dst = p + headerSize;
             for (int y = 0; y < img.Height; y++)
                 Buffer.MemoryCopy(src + (img.Height - 1 - y) * img.Stride, dst + y * img.Stride, img.Stride, img.Stride);
+            if (onWhite)
+                for (byte* d = dst, end = dst + pixelBytes; d < end; d += 4)
+                {
+                    int a = d[3];
+                    if (a == 255) continue;
+                    for (int c = 0; c < 3; c++) d[c] = (byte)((d[c] * a + 255 * (255 - a) + 127) / 255);
+                    d[3] = 255;
+                }
         }
         Kernel32.GlobalUnlock(mem);
-
-        // 다른 프로그램이 클립보드를 잡고 있을 수 있어 SetData가 몇 번 재시도한다.
-        return SetData(owner, Win.CF_DIB, mem, objects);
+        return mem;
     }
 
     public static bool CanPaste => HasObjects || User32.IsClipboardFormatAvailable(Win.CF_HDROP) != 0 ||
-        User32.IsClipboardFormatAvailable(Win.CF_DIB) != 0 || User32.IsClipboardFormatAvailable(17 /* CF_DIBV5 */) != 0;
+        User32.IsClipboardFormatAvailable(Win.CF_DIB) != 0 || User32.IsClipboardFormatAvailable(CF_DIBV5) != 0;
 
     // WM_DROPFILES의 핸들만 DragFinish로 해제한다. 클립보드 핸들은 Windows가 소유한다.
     public static string[] FilePaths(nint drop)
@@ -187,7 +263,6 @@ internal static unsafe class ClipboardService
     static PixelImage? ReadImage(nint owner, bool sizeOnly, out (int Width, int Height)? dimensions)
     {
         dimensions = null;
-        const uint CF_DIBV5 = 17;
         uint format = User32.IsClipboardFormatAvailable(CF_DIBV5) != 0 ? CF_DIBV5
             : User32.IsClipboardFormatAvailable(Win.CF_DIB) != 0 ? Win.CF_DIB : 0;
         if (format == 0) return null;

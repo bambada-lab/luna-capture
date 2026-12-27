@@ -198,6 +198,27 @@ internal static unsafe partial class Installer
         catch (ArgumentException) { /* The app already exited after acknowledging SafeUpdateClose. */ }
     }
 
+    /// <summary>이미 실행 중인 앱에 사용 안내를 열어 달라고 한다. 바쁘거나 이 메시지를 모르는 이전 버전이면 false.</summary>
+    internal static bool ShowRunningGuide()
+    {
+        nint window = FindWindowW("LunaCaptureWnd", "LunaCapture");
+        if (window == 0) return false;
+        uint pid;
+        User32.GetWindowThreadProcessId(window, &pid);
+        if (StorePackage.IsPackaged && IsInstalled)
+        {
+            // 예전 설치본이 실행 중이면 그 앱을 종료하라는 안내가 먼저다.
+            try
+            {
+                using var process = Process.GetProcessById((int)pid);
+                if (!string.Equals(process.MainModule?.FileName, Environment.ProcessPath, StringComparison.OrdinalIgnoreCase)) return false;
+            }
+            catch (Exception ex) { Log.Error(ex); return false; }
+        }
+        User32.AllowSetForegroundWindow(pid);
+        return SendMessageTimeoutW(window, TrayApp.ShowGuide, 0, 0, 2, 1000, out nuint opened) != 0 && opened == 1;
+    }
+
     [LibraryImport("user32.dll")]
     private static partial nint SendMessageTimeoutW(nint hwnd, uint msg, nuint wParam, nint lParam, uint flags, uint timeout, out nuint result);
 

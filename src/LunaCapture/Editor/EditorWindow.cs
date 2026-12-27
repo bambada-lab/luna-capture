@@ -255,6 +255,36 @@ internal sealed unsafe partial class EditorWindow : NativeWindow
         return true;
     }
 
+    /// <summary>Windows가 종료될 때 확인 창 없이 편집본을 남긴다. 자동으로 남기는 곳이 없으면 이미지 폴더에 저장한다.</summary>
+    internal void SaveForShutdown()
+    {
+        FinishSizeInput(true);
+        if (!FinishNumberEdit(true)) FinishNumberEdit(false);
+        EndOpacity(false);
+        EndMaskStrength(apply: false);
+        if (_dragging) OnMouseUp();
+        CommitText();
+        if (!HasEdits && (!_doc.PendingCapture || _output.HasWholeResult)) return;
+        var settings = AppSettings.Current;
+        var image = Composite();
+        if (settings.AutoSaveImage || settings.KeepHistory)
+        {
+            try
+            {
+                _doc.Save(image, _base, Snapshot(), true);
+                _undo.Clear();
+                _redo.Clear();
+                return;
+            }
+            catch (Exception ex) { Log.Error(ex); }
+        }
+        else if (_output.HasWholeResult) return;
+        string name = Path.ChangeExtension(_doc.SuggestedFileName ?? Capture.CaptureFileName.Create(null, DateTime.Now, "png"), ".png");
+        Log.Info("종료하면서 편집본 저장 " + _output.SaveNew(image, settings.ImageFolderOrDefault, name));
+        _undo.Clear();
+        _redo.Clear();
+    }
+
     string DocumentTitle() => _doc.OpenedFileName is { } name
         ? T($"LunaCapture 편집 — {name} ({_base.Width}×{_base.Height}, 원본 유지)", $"LunaCapture Editor — {name} ({_base.Width}×{_base.Height}, original kept)")
         : T($"LunaCapture 편집 — {_base.Width}×{_base.Height}", $"LunaCapture Editor — {_base.Width}×{_base.Height}");

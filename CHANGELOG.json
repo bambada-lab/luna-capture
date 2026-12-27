@@ -1,5 +1,24 @@
 [
   {
+    "version": "1.4.20",
+    "date": "2026-12-27",
+    "commits": [],
+    "changes": [
+      "첫 사용 안내에 자동 실행 선택 추가",
+      "앱을 다시 실행하면 사용 안내가 열리도록 개선",
+      "투명한 이미지를 붙여넣을 때 배경이 검게 나오던 문제 수정",
+      "Windows가 종료될 때 녹화와 편집을 저장하도록 개선",
+      "5K 화면 전체를 동영상으로 녹화하지 못하던 문제 수정"
+    ],
+    "changesEn": [
+      "Added a startup option to the first guide",
+      "Opening the app again now shows the guide",
+      "Fixed transparent images pasting with a black background",
+      "Recordings and edits are now saved when Windows shuts down",
+      "Fixed full-screen video recording on 5K displays"
+    ]
+  },
+  {
     "version": "1.4.19",
     "date": "2026-12-27",
     "commits": [],

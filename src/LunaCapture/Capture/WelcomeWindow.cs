@@ -1,24 +1,30 @@
 using LunaCapture.Interop;
 using LunaCapture.Recording;
+using LunaCapture.Services;
 
 namespace LunaCapture.Capture;
 
 /// <summary>처음 실행했을 때 캡처 방법과 저장 위치를 알려 주는 창. 트레이의 '사용 안내'로 다시 연다.</summary>
 internal sealed class WelcomeWindow : PanelWindow
 {
-    internal const int PanelWidth = 520, PanelHeight = 430;
+    internal const int PanelWidth = 520, PanelHeight = 430, StartupHeight = 66;
     const int Margin = 24, TextLeft = 168;
 
     readonly string? _captureKey, _historyKey;
     readonly bool _copies, _saves;
+    readonly int _height;
+    bool? _startup;
     readonly Action _capture, _shortcuts, _closed;
 
     /// <param name="captureKey">지금 쓸 수 있는 캡처 단축키. 다른 앱이 쓰고 있으면 null.</param>
-    public WelcomeWindow(string? captureKey, string? historyKey, bool copies, bool saves, Action capture, Action shortcuts, Action closed)
+    /// <param name="startup">Windows를 켤 때 자동으로 실행하는지. 확인할 수 없으면 null이고 스위치를 숨긴다.</param>
+    public WelcomeWindow(string? captureKey, string? historyKey, bool copies, bool saves, bool? startup, Action capture, Action shortcuts, Action closed)
     {
         (_captureKey, _historyKey, _copies, _saves) = (captureKey, historyKey, copies, saves);
+        _startup = startup;
+        _height = PanelHeight + (startup.HasValue ? StartupHeight : 0);
         (_capture, _shortcuts, _closed) = (capture, shortcuts, closed);
-        PlacePanel(0, T("LunaCapture 사용 안내", "Getting started with LunaCapture"), PanelWidth, PanelHeight);
+        PlacePanel(0, T("LunaCapture 사용 안내", "Getting started with LunaCapture"), PanelWidth, _height);
         User32.ShowWindow(Handle, Win.SW_SHOW);
         User32.ForceForeground(Handle);
     }
@@ -68,7 +74,20 @@ internal sealed class WelcomeWindow : PanelWindow
             y += 23;
         }
 
-        RECT Box(int x, int w) => new(Px(x), Px(PanelHeight - 58), Px(x + w), Px(PanelHeight - 22));
+        if (_startup is { } on)
+        {
+            int top = _height - 58 - StartupHeight;
+            var row = new RECT(Px(Margin), Px(top), Px(PanelWidth - Margin), Px(top + 52));
+            AddItem("startup", row, () => { _startup = StartupRegistration.Toggle(Handle, on); Invalidate(); });
+            g.FillRoundRect(IsHover("startup") ? ItemHover : ItemBg, row.Left, row.Top, row.Width, row.Height, Px(8));
+            g.Text(T("Windows 시작 시 자동 실행", "Start with Windows"), body, TextMain, Px(Margin + 14), Px(top + 6));
+            g.Text(T("PC를 켜면 바로 캡처할 수 있어요.", "Ready to capture as soon as you sign in."), small, TextSub, Px(Margin + 14), Px(top + 28));
+            int knob = PanelWidth - Margin - 58;
+            g.FillRoundRect(on ? Accent : 0xFF5B5D6E, Px(knob), Px(top + 14), Px(44), Px(24), Px(12));
+            g.FillEllipse(0xFFFFFFFF, Px(knob + (on ? 23 : 3)), Px(top + 17), Px(18), Px(18));
+        }
+
+        RECT Box(int x, int w) => new(Px(x), Px(_height - 58), Px(x + w), Px(_height - 22));
         if (_captureKey == null)
             Button(g, "shortcuts", Box(Margin, 130), T("단축키 정하기", "Set shortcuts"), body, () => Leave(_shortcuts));
         Button(g, "close", Box(PanelWidth - Margin - 244, 84), T("닫기", "Close"), body, Destroy);

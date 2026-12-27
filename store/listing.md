@@ -62,6 +62,7 @@ MP4에 PC 소리와 마이크를 함께 담고, 여러 사진을 한 장으로 �
 | `screenshots/2-capture.png` | PrtSc를 누르고 필요한 부분만 끌어서 캡처하세요. |
 | `screenshots/3-history.png` | 지난 캡처를 다시 열어 글자와 도형을 고칠 수 있어요. |
 | `screenshots/4-record.png` | 캡처 화면에서 Tab을 누르면 GIF와 MP4로 녹화할 수 있어요. |
+| `screenshots/5-size.png` | 목표 용량과 길이를 정하면 알맞은 크기와 프레임을 추천해요. |
 
 스토어 로고(300×300)는 `logo-300.png`를 쓴다. 화면 속 내용은 모두 예시로 만든 것이다.
 

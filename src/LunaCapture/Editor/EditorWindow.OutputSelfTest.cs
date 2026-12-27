@@ -409,6 +409,23 @@ internal sealed unsafe partial class EditorWindow
             var collision = new PhotoOutput("previous.png").Write(original, original, [], Copy);
             Check(collision.Path != existing && File.Exists(collision.Path) &&
                 GdiPlus.LoadImage(existing)!.Bgra.SequenceEqual(expected.Bgra), "같은 이름 새 캡처");
+
+            // Windows 종료: 확인 창 없이 남기고, 자동으로 남기는 곳이 없으면 이미지 폴더에 저장한다.
+            s.AutoSaveImage = false; s.HistoryMax = 100;
+            var closing = new PhotoOutput("shutdown.png");
+            e = Start(closing);
+            e.SaveForShutdown();
+            Check(closing.HistoryId != null && HistoryStore.LoadAll().Single(i => i.Id == closing.HistoryId).Items.Count == 1 &&
+                !e.HasEdits && copies.Count == 0 && confirms == 0, "Windows 종료 시 편집 기록 저장");
+            s.HistoryMax = 0; s.AutoCopyImage = false;
+            string rescue = Directory.CreateDirectory(Path.Combine(dir, "종료")).FullName;
+            s.ImageFolder = rescue;
+            e = Start(new(), true);
+            e.SaveForShutdown();
+            e.SaveForShutdown();
+            Check(GdiPlus.LoadImage(Directory.GetFiles(rescue).Single())!.Bgra.SequenceEqual(expected.Bgra) &&
+                confirms == 0 && errors == 0, "자동 저장을 모두 꺼도 Windows 종료 시 한 번 저장");
+            s.ImageFolder = dir;
             TestWriteRecovery(dir, original, expected);
         }
         finally

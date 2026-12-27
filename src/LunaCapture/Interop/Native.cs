@@ -95,7 +95,7 @@ internal static class Win
     // Window messages
     public const uint WM_DISPLAYCHANGE = 0x007E;
     public const uint WM_NULL = 0x0000, WM_CREATE = 0x0001, WM_DESTROY = 0x0002, WM_PAINT = 0x000F,
-        WM_CLOSE = 0x0010, WM_ERASEBKGND = 0x0014, WM_SETCURSOR = 0x0020, WM_CONTEXTMENU = 0x007B,
+        WM_CLOSE = 0x0010, WM_ENDSESSION = 0x0016, WM_ERASEBKGND = 0x0014, WM_SETCURSOR = 0x0020, WM_CONTEXTMENU = 0x007B,
         WM_NCDESTROY = 0x0082, WM_KEYDOWN = 0x0100, WM_COMMAND = 0x0111, WM_MOUSEMOVE = 0x0200,
         WM_LBUTTONDOWN = 0x0201, WM_LBUTTONUP = 0x0202, WM_RBUTTONDOWN = 0x0204, WM_RBUTTONUP = 0x0205,
         WM_HOTKEY = 0x0312, WM_APP = 0x8000;
@@ -182,6 +182,10 @@ internal static unsafe partial class User32
     [LibraryImport(Dll)] public static partial int DestroyWindow(nint hwnd);
     [LibraryImport(Dll)] public static partial int ShowWindow(nint hwnd, int cmd);
     [LibraryImport(Dll)] public static partial int SetForegroundWindow(nint hwnd);
+    [LibraryImport(Dll)] public static partial int AllowSetForegroundWindow(uint processId);
+    [LibraryImport(Dll, StringMarshalling = StringMarshalling.Utf16)]
+    public static partial int ShutdownBlockReasonCreate(nint hwnd, string reason);
+    [LibraryImport(Dll)] public static partial int ShutdownBlockReasonDestroy(nint hwnd);
     [LibraryImport(Dll)] public static partial nint SetFocus(nint hwnd);
     [LibraryImport(Dll)] public static partial int RegisterHotKey(nint hwnd, int id, uint mods, uint vk);
     [LibraryImport(Dll)] public static partial int UnregisterHotKey(nint hwnd, int id);
@@ -403,6 +407,7 @@ internal static unsafe partial class Dwmapi
 
 internal static unsafe partial class Gdi32
 {
+    [LibraryImport(Dll)] public static partial nint CreateDIBitmap(nint hdc, BITMAPINFOHEADER* header, uint init, void* bits, BITMAPINFOHEADER* info, uint usage);
     const string Dll = "gdi32.dll";
 
     [LibraryImport(Dll)] public static partial nint CreateCompatibleDC(nint hdc);

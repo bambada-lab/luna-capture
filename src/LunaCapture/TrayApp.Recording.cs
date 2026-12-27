@@ -182,9 +182,28 @@ internal sealed partial class TrayApp
     /// <summary>앱 종료 시 녹화 중이면 지금까지 녹화한 것은 저장한다.</summary>
     void ShutdownRecording()
     {
-        if (_recorder == null) return;
-        try { _recorder.Stop(); } catch (Exception ex) { Log.Error(ex); }
+        if (_recorder is not { } rec) return;
         _recorder = null;
+        CleanupRecordUi();
+        try
+        {
+            var result = rec.Stop();
+            HistoryStore.AddRecording(_recKind == RecordKind.Gif ? "gif" : "mp4", result.Path, _recThumb, _recRect.Width, _recRect.Height);
+            Log.Info($"종료하면서 녹화 저장 {result.Path} {result.Bytes}B");
+        }
+        catch (Exception ex) { Log.Error(ex); }
+    }
+
+    /// <summary>
+    /// Windows 종료, 다시 시작, 로그아웃. 이 메시지에 답하면 앱이 바로 끝날 수 있어 여기서 저장을 마친다.
+    /// 종료를 막는 확인 창은 띄우지 않는다.
+    /// </summary>
+    void SaveBeforeShutdown()
+    {
+        User32.ShutdownBlockReasonCreate(Handle, T("녹화와 편집한 이미지를 저장하고 있어요.", "Saving your recording and edited image."));
+        ShutdownRecording();
+        try { _editor?.SaveForShutdown(); } catch (Exception ex) { Log.Error(ex); }
+        User32.ShutdownBlockReasonDestroy(Handle);
     }
 
     static string FormatSize(long bytes) =>

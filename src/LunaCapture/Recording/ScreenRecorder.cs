@@ -20,13 +20,32 @@ internal sealed class RecordOptions
     public bool Microphone;
     public bool HasAudio => Playback != PlaybackAudio.None || Microphone;
 
-    public (int w, int h) OutputSize(RECT r) => ScaledSize(r, Scale, EvenSize);
+    public (int w, int h) OutputSize(RECT r) => ScaledSize(r, Scale, EvenSize ? Fps : 0);
 
-    public static (int w, int h) ScaledSize(RECT r, float scale, bool even = false)
+    /// <param name="videoFps">동영상(H.264)의 프레임 수. GIF는 0.</param>
+    public static (int w, int h) ScaledSize(RECT r, float scale, int videoFps = 0)
     {
         int w = Math.Max(2, (int)MathF.Round(r.Width * scale));
         int h = Math.Max(2, (int)MathF.Round(r.Height * scale));
-        return even ? (w & ~1, h & ~1) : (w, h);
+        return videoFps > 0 ? FitVideo(w & ~1, h & ~1, videoFps) : (w, h);
+    }
+
+    /// <summary>H.264 레벨 5.2가 한 화면과 1초에 담을 수 있는 16×16 칸 수로 정한 한 화면의 한도.</summary>
+    internal static int MaxVideoBlocks(int fps) => Math.Min(36864, 2073600 / fps);
+
+    /// <summary>5K 전체 화면처럼 한도를 넘으면 비율을 유지하며 줄인다.</summary>
+    static (int w, int h) FitVideo(int w, int h, int fps)
+    {
+        int max = MaxVideoBlocks(fps);
+        static long Blocks(int w, int h) => (w + 15L) / 16 * ((h + 15L) / 16);
+        if (Blocks(w, h) <= max) return (w, h);
+        double fit = Math.Sqrt(max * 256.0 / ((double)w * h));
+        while (true)
+        {
+            int fw = Math.Max(2, (int)(w * fit) & ~1), fh = Math.Max(2, (int)(h * fit) & ~1);
+            if (Blocks(fw, fh) <= max) return (fw, fh);
+            fit *= 0.998;
+        }
     }
 }
 

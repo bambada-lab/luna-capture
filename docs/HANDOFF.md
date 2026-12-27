@@ -1,7 +1,7 @@
 # LunaCapture 인수인계
 
 - 문서 갱신일: 2026-12-27 (한국 시간)
-- 코드 기준 버전: **1.4.19** (`src/LunaCapture/LunaCapture.csproj`)
+- 코드 기준 버전: **1.4.20** (`src/LunaCapture/LunaCapture.csproj`)
 - 1.2.15 공개 릴리스는 1.2.10 이후의 변경 사항을 모은다. 1.2.11~1.2.14의 작업 이력은 아래에 유지하고, 사용자용 CHANGELOG는 1.2.15 한 항목으로 통합했다.
 - 저장소: <https://github.com/bambada-lab/luna-capture> / 기본 브랜치 `main`
 - 시작할 때 Git 상태·현재 버전·요청 범위를 다시 확인한다. 아래 배포 결과는 이전 작업에서 확인한 사실이며 실시간 원격 조회 결과가 아니다.
@@ -11,6 +11,16 @@
 - 이 저장소에 `models-1` Release가 있어야 배경 제거와 화질 개선 파일을 받을 수 있다.
 - 공개 저장소의 푸시와 Release는 `bambada-bot`이 맡는다. 이 저장소의 첫 앱 Release는 1.4.19다.
 - `tools/test-update.ps1`은 Git 이력 대신 `tools/legacy`에 보관한 구버전 코드로 검사한다.
+
+## 1.4.20 스토어 재제출 전 수정
+
+- 2026-12-27에 GitHub에 공개했다. Store에는 아직 제출하지 않았다.
+- `WelcomeWindow` 아래쪽에 자동 실행 스위치가 있다. 상태를 읽지 못하면 숨긴다. 설정 창과 함께 `StartupRegistration.Toggle`을 쓴다. 사용자가 직접 켜야 하며 기본값은 꺼짐이다.
+- 이미 실행 중일 때 다시 실행하면 `Installer.ShowRunningGuide`가 `TrayApp.ShowGuide` 메시지를 보내 사용 안내를 연다. 캡처나 녹화 중이거나 예전 버전이 실행 중이면 이전처럼 알림을 보인다.
+- 투명한 이미지는 `PNG`와 CF_DIBV5에는 투명도를 남기고 CF_DIB와 CF_BITMAP은 흰 배경에 합쳐 클립보드에 넣는다. CF_BITMAP을 빼면 Windows가 CF_DIBV5로 대신 만들어 배경이 다시 검게 나온다. 불투명한 이미지는 전처럼 CF_DIB만 넣는다.
+- `WM_ENDSESSION`에서 `TrayApp.SaveBeforeShutdown`이 녹화를 마무리하고 `EditorWindow.SaveForShutdown`이 편집본을 남긴다. 확인 창은 띄우지 않는다. 자동 저장과 기록이 모두 꺼져 있으면 이미지 폴더에 저장한다.
+- MP4 크기는 `RecordOptions.MaxVideoBlocks`(H.264 레벨 5.2)를 넘지 않게 비율대로 줄인다. 60프레임은 한도가 더 낮다. 설정 창의 크기 표시, 비트레이트 계산, 녹화가 모두 `ScaledSize`를 쓴다.
+- [1.4.20 검수 기록](QA-1.4.20.md)에 검사 결과와 확인하지 못한 범위를 정리했다.
 
 ## 1.4.19 정밀이 멈추는 오류 수정과 흐린 사진 개선
 
@@ -45,7 +55,7 @@
 - 처음 쓰는 사람은 `auto`, 언어 값이 없는 기존 설정 파일은 `ko`로 읽어 쓰던 사람의 화면이 바뀌지 않는다. 설정 → 시스템에서 바꾸면 바로 적용된다.
 - 업데이트 내역의 영어는 `CHANGELOG.json`의 `changesEn`이다. 1.4.12부터 있으며 없는 버전은 영어 화면에서 숨긴다.
 - 자체 검사는 한국어로 고정해 실행하고(`Lang.Fixed`), `LangSelfTest`가 영어 문구와 툴바 배치를 history selftest 안에서 확인한다. 설치 도우미(`LunaCapture.Maintenance`)와 로그는 한국어다.
-- 개인정보 처리방침은 `PRIVACY.en.md`, Store 영어 소개 글은 `store/listing.en.md`다. 영어 README, 홈페이지, Store 스크린샷은 아직 없다.
+- 개인정보 처리방침은 `PRIVACY.en.md`, Store 영어 소개 글은 `store/listing.en.md`다. 영어 Store 스크린샷은 `store/screenshots/en`에 있다. 영어 README와 홈페이지는 아직 없다.
 - 업데이트 내역은 버전별 카드(`ReleaseNotesView`)로, 팝업 메뉴와 입력 칸, 날짜 선택은 앱이 직접 그린다. 파일과 폴더 선택 창은 Windows 기본이다.
 - `PhotoDialog`에서 2배와 4배 아래에 **기본**과 **정밀**을 고른다. 처음 값은 기본이다.
 - 정밀은 4xNomosWebPhoto_RealPLKSR(CC BY 4.0, 약 30MB)이다. `PhotoModels.Precise`가 만든 사람의 GitHub Release에서 받는다. 주변을 더 넓게 보는 모델이라 `ModelInference.Enhance`가 조각 경계를 원본 기준 16px 폭으로 겹쳐 잇는다. 기본보다 10배쯤 느리고 흰 배경이 살짝 어두워질 수 있어 글자 캡처에는 기본을 권한다.
@@ -58,7 +68,7 @@
 
 - 1.4.14와 같은 기능의 실행 파일을 MSIX로 묶는다. 차이, 만드는 방법, 검사 결과는 [STORE.md](STORE.md)에 있다. 공개된 1.4.14 실행 파일에는 Store용 코드가 없으므로 Store판은 이 변경이 들어간 소스에서 새로 빌드한다.
 - `Services/StorePackage.cs`가 Store판인지 구분하고 `TrayApp.Store.cs`가 예전 설치본 정리를 한 번 안내한다. 자동 실행은 `StartupRegistration`이 Windows 시작 작업으로 넘긴다.
-- 아직 앱 이름을 예약하지 않아 `store/identity.json`은 시험용 값이다. Store에 제출하지 않았다.
+- 2026-12-25에 앱 이름 `LunaCapture`를 예약하고 `store/identity.json`에 제품 ID 값을 넣었다. Store에 제출하지 않았다. 2027-03-25 전에 제출하지 않으면 예약이 풀린다.
 - 소개 글은 `store/listing.md`, 홈페이지 초안은 `site/`에 있다.
 
 ## 1.4.14 첫 실행 안내, JPG 저장, 오류 기록 복사

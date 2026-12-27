@@ -58,12 +58,13 @@ screenshot, screen capture, screen recorder, GIF maker, annotate screenshot, sni
 
 | 파일 | 설명 |
 | --- | --- |
-| `screenshots/1-edit.png` | Show the order with numbers, arrows and speech bubbles, and hide contact details with mosaic. |
-| `screenshots/2-capture.png` | Press PrtSc and drag over just the part you need. |
-| `screenshots/3-history.png` | Reopen an earlier capture and edit its text and shapes. |
-| `screenshots/4-record.png` | Press Tab on the capture screen to record a GIF or MP4. |
+| `screenshots/en/1-edit.png` | Show the order with numbers, arrows and speech bubbles, and hide contact details with mosaic. |
+| `screenshots/en/2-capture.png` | Press PrtSc and drag over just the part you need. |
+| `screenshots/en/3-history.png` | Reopen an earlier capture and edit its text and shapes. |
+| `screenshots/en/4-record.png` | Press Tab on the capture screen to record a GIF or MP4. |
+| `screenshots/en/5-size.png` | Set a target size and length to get a recommended size and frame rate. |
 
-지금 있는 스크린샷은 한국어 화면이다. 영어 목록에는 앱 언어를 English로 바꾸고 같은 장면을 다시 찍어 넣는다. 아직 만들지 않았다.
+앱 언어를 English로 바꾸고 한국어와 같은 장면을 찍은 것이다.
 
 ## 그 밖의 입력값
 

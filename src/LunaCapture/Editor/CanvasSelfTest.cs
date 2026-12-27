@@ -31,6 +31,17 @@ internal sealed unsafe partial class CanvasDialog
             && ClipboardService.ParseDib(dib,64,false,out _) is { Width:3, Height:2 }, "클립보드 크기와 붙여넣기");
         ClipboardService.ParseDib(dib,63,true,out var truncated);
         Check(truncated == null, "불완전한 그림 거절");
+        var clear = new PixelImage(2,2);
+        new byte[] { 21,42,63,128, 0,0,0,0, 10,20,30,255, 1,2,3,0 }.CopyTo(clear.Bgra,0);
+        PixelImage Reread(bool alpha, bool onWhite)
+        {
+            nint memory = ClipboardService.Dib(clear, alpha, onWhite);
+            try { return ClipboardService.ParseDib((byte*)Kernel32.GlobalLock(memory),(long)Kernel32.GlobalSize(memory),false,out _)!; }
+            finally { Kernel32.GlobalUnlock(memory); Kernel32.GlobalFree(memory); }
+        }
+        Check(Reread(true,false).Bgra.SequenceEqual(clear.Bgra), "투명한 그림 복사와 붙여넣기");
+        Check(Reread(false,true).Bgra.SequenceEqual(new byte[] { 138,148,159,255, 255,255,255,255, 10,20,30,255, 255,255,255,255 }),
+            "투명도를 모르는 프로그램에는 흰 배경");
 
         using var source = new GdiSurface(240,180);
         using var surface = new GdiSurface(W*2,H*2);

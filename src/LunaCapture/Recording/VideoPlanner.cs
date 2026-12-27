@@ -30,7 +30,7 @@ internal static class VideoPlanner
     {
         foreach (var (s, f) in QualityOrder)
         {
-            var (w, h) = RecordOptions.ScaledSize(rect, s, even: true);
+            var (w, h) = RecordOptions.ScaledSize(rect, s, f);
             if (Bpp(bitrate, w, h, f) >= MinGoodBpp) return (s, f);
         }
         return QualityOrder[^1];

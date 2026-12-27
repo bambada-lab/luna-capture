@@ -1,3 +1,4 @@
+using LunaCapture.Editor;
 using Microsoft.Win32;
 
 namespace LunaCapture.Services;
@@ -41,5 +42,18 @@ internal static class StartupRegistration
         using var key = Registry.CurrentUser.CreateSubKey(RunKey);
         if (enabled) key.SetValue(ValueName, Command(exePath ?? Environment.ProcessPath ?? ""));
         else key.DeleteValue(ValueName, throwOnMissingValue: false);
+    }
+
+    /// <summary>설정과 사용 안내의 스위치. 바꾸지 못하면 이유를 알리고 실제 상태를 돌려준다.</summary>
+    public static bool Toggle(nint owner, bool current)
+    {
+        bool wanted = !current, enabled;
+        try { Set(wanted); enabled = IsEnabled; }
+        catch (Exception ex) { Log.Error(ex); LunaPopup.Alert(owner, T("자동 실행 설정을 변경하지 못했어요.", "Couldn't change the startup setting."), "LunaCapture", warning: true); return current; }
+        // Windows 설정에서 끈 항목은 앱이 다시 켤 수 없다.
+        if (StorePackage.IsPackaged && wanted && !enabled && LunaPopup.Confirm(owner,
+                T("Windows 설정에서 꺼져 있어 앱에서 켤 수 없어요.\n시작 프로그램에서 LunaCapture를 켜 주세요.", "Startup is turned off in Windows Settings, so the app can't turn it on.\nPlease turn on LunaCapture under Startup apps."), T("Windows 시작 시 자동 실행", "Start with Windows"), T("설정 열기", "Open Settings")))
+            StorePackage.OpenStartupApps();
+        return enabled;
     }
 }

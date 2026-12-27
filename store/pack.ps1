@@ -6,6 +6,7 @@ $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot -Parent)
 
 $identity = Get-Content store/identity.json -Raw -Encoding UTF8 | ConvertFrom-Json
+if ($Test) { $identity.name = 'LunaCapture.Test'; $identity.publisher = 'CN=LunaCapture Test' } # Store에서 설치한 앱과 섞이지 않게 한다
 if (!$Test -and !$identity.ready) { throw '파트너 센터에서 앱 이름을 예약한 뒤 store/identity.json을 채우고 ready를 true로 바꾸세요.' }
 $version = ([xml](Get-Content src/LunaCapture/LunaCapture.csproj -Raw -Encoding UTF8)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
 $exe = 'build/publish/LunaCapture.exe'

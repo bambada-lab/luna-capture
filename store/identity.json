@@ -1,7 +1,7 @@
 {
-  "ready": false,
-  "name": "LunaCapture.Test",
-  "publisher": "CN=LunaCapture Test",
+  "ready": true,
+  "name": "bambada.LunaCapture",
+  "publisher": "CN=2CDF9FEF-43A6-4EF4-881F-5EBBEFC2F270",
   "displayName": "LunaCapture",
-  "publisherDisplayName": "Bambada"
+  "publisherDisplayName": "bambada"
 }

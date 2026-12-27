@@ -91,7 +91,7 @@ internal sealed unsafe class RecordSetupWindow : PanelWindow
     int LengthSeconds => IsGif ? GifLengthSec[_gLength] : VideoLengthSec[_vLength];
     float Scale => IsGif ? GifEstimator.Scales[_gScale] : VideoPlanner.Scales[_vScale];
     int Fps => IsGif ? GifEstimator.FpsOptions[_gFps] : VideoPlanner.FpsOptions[_vFps];
-    (int w, int h) OutSize => RecordOptions.ScaledSize(_rect, Scale, even: !IsGif);
+    (int w, int h) OutSize => RecordOptions.ScaledSize(_rect, Scale, IsGif ? 0 : Fps);
 
     int VideoBitrate => LimitBytes > 0
         ? VideoPlanner.BitrateForTarget(LimitBytes, LengthSeconds, AudioBitrate)

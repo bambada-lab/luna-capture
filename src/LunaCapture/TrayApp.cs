@@ -57,6 +57,11 @@ internal sealed unsafe partial class TrayApp : NativeWindow
                 if (!UpdateService.CanApply(IsUpdateBusy, IsRecording, _recSetup != null || _recBar != null, NativeWindow.HasOtherWindows(Handle), _menuOpen)) return 0;
                 User32.PostMessageW(Handle, Win.WM_CLOSE, 0, 0);
                 return 1;
+            case ShowGuide:
+                return OnShowGuide(wParam != 0);
+            case Win.WM_ENDSESSION:
+                if (wParam != 0) SaveBeforeShutdown();
+                return 0;
             case Win.WM_HOTKEY:
             case MsgHookHotkey:
                 if (!_joining && !LunaPopup.ModalOpen) DispatchHotkey(wParam, lParam);

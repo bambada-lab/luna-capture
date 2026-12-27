@@ -8,7 +8,8 @@ GitHub 배포판과 같은 `LunaCapture.exe`를 MSIX로 묶는다. 코드가 따
 | --- | --- | --- |
 | 설치와 제거 | 앱의 설치 창과 제거 창 | Windows가 처리 |
 | 업데이트 | GitHub에서 직접 확인하고 교체 | Microsoft Store가 처리. 앱의 버튼은 Store를 연다 |
-| 자동 실행 | Run 레지스트리 | 매니페스트의 시작 작업 `LunaCaptureStartup`. 사용자가 Windows 설정에서 끄면 앱이 다시 켤 수 없어 설정 화면을 연다 |
+| 켜져 있을 때의 업데이트 | 열린 작업을 마치면 교체 | 앱을 닫지 않고 다음에 켤 때 새 버전으로 바꾼다(매니페스트의 `UpdateWhileInUse`, Windows 11 24H2부터). 더 낮은 Windows에서는 Store가 앱을 닫을 수 있다 |
+| 자동 실행 | Run 레지스트리 | 매니페스트의 시작 작업 `LunaCaptureStartup`. 처음에는 꺼져 있고 사용 안내 창에서 사용자가 켠다. 사용자가 Windows 설정에서 끄면 앱이 다시 켤 수 없어 설정 화면을 연다 |
 | 사진 도구의 실행 엔진 | 처음 쓸 때 내려받음 | 패키지에 포함. 모델 파일만 내려받음 |
 | 새 사용자의 설정과 기록 | `%APPDATA%`, `%LOCALAPPDATA%`의 `LunaCapture` | Windows가 만든 앱 전용 폴더. **앱을 제거하면 함께 지워진다** |
 
@@ -39,9 +40,9 @@ Get-ChildItem Cert:\LocalMachine\TrustedPeople | Where-Object Subject -eq 'CN=Lu
 ## 처음 올리기
 
 1. 파트너 센터에 개인 개발자로 등록하고 앱 이름을 예약한다.
-2. **제품 ID** 화면의 값을 `store/identity.json`에 옮긴다. `Package/Identity/Name`은 `name`, `Package/Identity/Publisher`는 `publisher`, `Package/Properties/PublisherDisplayName`은 `publisherDisplayName`이다. `ready`를 `true`로 바꾼다.
+2. **제품 ID** 화면의 값을 `store/identity.json`에 옮긴다. `Package/Identity/Name`은 `name`, `Package/Identity/Publisher`는 `publisher`, `Package/Properties/PublisherDisplayName`은 `publisherDisplayName`이다. `ready`를 `true`로 바꾼다. 2026-12-25에 마쳤다(Store ID `9NGT6GSDSMHR`). 파트너 센터에서 게시자 이름을 바꾸면 제품 ID 화면의 값을 다시 확인해 옮긴다. 시험용 파일은 이 값 대신 `LunaCapture.Test`로 만든다.
 3. `./store/pack.ps1`로 만든 MSIX를 올린다.
-4. 한국어(대한민국) 목록에 [소개 글](../store/listing.md)과 `store/screenshots`의 이미지를 넣고, 영어(미국) 목록에 [영어 소개 글](../store/listing.en.md)과 영어 화면을 넣어 제출한다. 영어 스크린샷은 아직 없다.
+4. 한국어(대한민국) 목록에 [소개 글](../store/listing.md)과 `store/screenshots`의 이미지를 넣고, 영어(미국) 목록에 [영어 소개 글](../store/listing.en.md)과 `store/screenshots/en`의 이미지를 넣어 제출한다. 설치 파일을 먼저 올려야 언어 목록이 생긴다. 앱 데이터를 OneDrive에 자동 백업하는 선택은 끈다. 캡처 기록이 외부로 나가지 않아야 한다.
 5. 공개되면 `site/index.html`과 README의 내려받기 주소를 Store로 바꾼다.
 
 게시한 뒤에는 `StorePackage.OpenUpdates`로 여는 Store 화면과 자동 실행을 실제 Store 설치본에서 다시 확인한다. 이후 버전은 GitHub 배포를 마친 뒤 같은 버전으로 MSIX를 만들어 올린다.
@@ -54,6 +55,8 @@ GitHub의 Windows Server 러너에서 시험용 파일로 확인했다.
 - GitHub판이 있던 환경에서 기존 기록 3개를 읽고, Store판을 제거한 뒤에도 설정과 기록이 남았다.
 - 처음 쓰는 환경에서 첫 실행 안내가 열리고, 제거하면 설정과 기록이 모두 지워졌다.
 - Windows 앱 인증 키트 전체 결과 통과. 선택 항목인 Blocked executables는 실패로 표시된다. 다른 프로그램을 여는 API를 쓴다는 내용이며 Windows S 모드에서만 문제가 될 수 있다.
+
+2026-12-25에 `UpdateWhileInUse`를 넣은 1.4.17 시험용 파일로 설치, `--store-selftest`, 인증 키트를 다시 확인했다. 전체 결과는 통과이고 Blocked executables만 위와 같은 선택 항목 실패다.
 
 확인하지 못한 것: 일반 사용자 PC(Windows 10, 11)에서 직접 조작, 로그인할 때 실제 자동 실행, Store를 거친 업데이트.
 
