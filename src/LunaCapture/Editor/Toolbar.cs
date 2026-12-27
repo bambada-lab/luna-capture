@@ -503,7 +503,7 @@ internal sealed partial class Toolbar : IDisposable
             ItemKind.Photo when ImageSelected => T("선택한 그림에만 " + item.Tip + " 적용하기", item.Tip + " for the selected picture only"),
             ItemKind.Photo when SaveRegion => T(item.Tip + " 후 선택한 영역만 남기기", item.Tip + " and keep only the selected area"),
             ItemKind.Photo when item.Value == (int)PhotoTool.Cutout => T("배경 제거\n사진의 배경을 투명하게 만들어요.", "Remove background\nMakes the background of the picture transparent."),
-            ItemKind.Photo => T("화질 개선\n화면에 보이는 크기를 유지하면서 사진을 더 선명하게 만들어요.", "Enhance quality\nMakes the picture sharper while keeping its size on screen."),
+            ItemKind.Photo => T("화질 개선\n작은 이미지를 키우고 잡티를 줄여요. 화면에 보이는 크기는 그대로예요.", "Enhance quality\nEnlarges small pictures and reduces noise. The size on screen stays the same."),
             ItemKind.Copy or ItemKind.SaveAs or ItemKind.Done when AvailableKey(item) == null => item.Tip,
             ItemKind.Copy => CopyTarget switch
             {

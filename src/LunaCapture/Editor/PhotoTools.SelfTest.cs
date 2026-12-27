@@ -112,6 +112,34 @@ internal sealed partial class Toolbar
 
 internal sealed unsafe partial class EditorWindow
 {
+    // 흐리게 확대된 사진만 줄여서 처리하고, 선명한 화면과 작은 글자는 건드리지 않아야 한다.
+    static void TestBlurFactor(Action<bool,string> check)
+    {
+        static Imaging.Pixels Noise(int w,int h)
+        {
+            var random=new Random(7);
+            var data=new byte[w*h*4];
+            for(int i=0;i<data.Length;i+=4)
+            {
+                data[i]=data[i+1]=data[i+2]=(byte)random.Next(60,200);
+                data[i+3]=255;
+            }
+            return new(w,h,data);
+        }
+        for(int size=1;size<900;size++)
+        {
+            var tiles=Imaging.ModelInference.Tiles(size);
+            check(tiles[0].Start==0 && tiles[^1].End==size && (tiles.Count==1 || tiles.All(t=>t.End-t.Start>=16)) &&
+                tiles.Zip(tiles.Skip(1)).All(t=>t.First.End==t.Second.Start),"사진 조각 나누기 "+size);
+        }
+        check(Noise(320,240).BlurFactor()==1,"선명한 사진 구분");
+        var blurred=Noise(40,30).Resize(320,240);
+        check(blurred.BlurFactor()>1,"흐린 사진 구분");
+        for(int y=100;y<108;y++) for(int x=100;x<116;x+=2)
+            Array.Fill(blurred.Data,(byte)255,(y*320+x)*4,4);
+        check(blurred.BlurFactor()==1,"흐린 사진 위 작은 글자 보호");
+    }
+
     static void TestPhotoTools(string dir)
     {
         static void Check(bool ok,string why)
@@ -119,6 +147,7 @@ internal sealed unsafe partial class EditorWindow
             if(!ok)throw new InvalidOperationException("이미지 처리 검사 실패 "+why);
         }
         PhotoDialog.TestLayout(dir);
+        TestBlurFactor(Check);
         Toolbar.RenderPhotoTools(dir);
         var original=new CanvasSpec(true,120,80,0,0,0xFF004488).Build(null);
         var cut=new CanvasSpec(true,120,80,0,0,0x804080C0).Build(null);

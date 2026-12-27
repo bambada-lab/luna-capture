@@ -80,16 +80,17 @@ internal static class PhotoModels
         }
     }
 
-    internal static Asset For(int scale,bool precise=false)=>scale switch {
-        1 when !precise=>Cutout, 2 or 4=>precise?Precise:Enhance, _=>throw new ArgumentOutOfRangeException(nameof(scale)) };
+    internal static Asset For(int scale)=>scale switch {
+        1=>Cutout, 2 or 4=>Enhance, _=>throw new ArgumentOutOfRangeException(nameof(scale)) };
+    // 정밀은 흐린 사진에서 기본 모델의 결과와 섞으므로 두 모델이 모두 필요하다.
+    static Asset[] Needed(int scale,bool precise)=>precise?[Engine,For(scale),Precise]:[Engine,For(scale)];
     internal static long DownloadBytes(int scale,bool precise=false)=>
-        (Engine.Present?0:EngineZipSize)+(For(scale,precise).Present?0:For(scale,precise).Size);
+        Needed(scale,precise).Where(a=>!a.Present).Sum(a=>a==Engine?EngineZipSize:a.Size);
     static bool Matches(Stream stream,string expected)=>
         Convert.ToHexString(SHA256.HashData(stream)).Equals(expected,StringComparison.OrdinalIgnoreCase);
 
     internal static async Task Prepare(int scale,Action<string> status,CancellationToken token,bool precise=false)
     {
-        var model=For(scale,precise);
         Directory.CreateDirectory(Folder);
         foreach(var name in Notices)
         {
@@ -102,7 +103,7 @@ internal static class PhotoModels
             }
         }
         using var client=new HttpClient {Timeout=TimeSpan.FromMinutes(10)};
-        foreach(var asset in new[]{Engine,model})
+        foreach(var asset in Needed(scale,precise))
         {
             token.ThrowIfCancellationRequested();
             if(asset.Present)continue;
@@ -110,7 +111,7 @@ internal static class PhotoModels
             long bytes=engine?EngineZipSize:asset.Size;
             var stage=Path.Combine(Folder,Guid.NewGuid().ToString("N")+".tmp");
             string title=engine?T("공통 실행 파일", "Shared engine"):scale==1?T("배경 제거 모델", "Background removal model"):
-                precise?T("정밀 모델", "Detailed model"):T("화질 개선 모델", "Enhancement model");
+                asset==Precise?T("정밀 모델", "Detailed model"):T("화질 개선 모델", "Enhancement model");
             status(T(title+" 다운로드 준비 중", title+": preparing download"));
             try
             {

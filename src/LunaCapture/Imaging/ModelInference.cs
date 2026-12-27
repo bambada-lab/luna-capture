@@ -8,11 +8,19 @@ namespace LunaCapture.Imaging;
 internal static class ModelInference
 {
     internal static Pixels Run(string path, Pixels input, int scale, int resolution, Action<int> progress,
-        bool lowMemory=false, bool precise=false)
+        bool lowMemory=false, string? precise=null)
     {
         if(scale is not (1 or 2 or 4)) throw new InvalidDataException("잘못된 배율이에요.");
         Pixels.Bytes(input.W*scale,input.H*scale);
         progress(2);
+        if(scale>1) return Improve(path,precise,input,scale,progress);
+        using var session=Open(path,lowMemory);
+        progress(8);
+        return Cut(session,input,resolution,progress);
+    }
+
+    static InferenceSession Open(string path,bool lowMemory=false)
+    {
         using var options=new SessionOptions {
             IntraOpNumThreads=Math.Clamp(Environment.ProcessorCount/2,1,6),
             InterOpNumThreads=1,
@@ -27,9 +35,67 @@ internal static class ModelInference
             options.GraphOptimizationLevel=GraphOptimizationLevel.ORT_ENABLE_BASIC;
             options.AddSessionConfigEntry("session.disable_prepacking","1");
         }
-        using var session=new InferenceSession(path,options);
+        return new InferenceSession(path,options);
+    }
+
+    static Pixels Improve(string path,string? precise,Pixels input,int scale,Action<int> progress)
+    {
+        Pixels Pass(string model,Pixels source,int times,int from,int to)
+        {
+            using var session=Open(model);
+            return Enhance(session,source,times,p=>progress(from+(to-from)*p/100),model==precise);
+        }
+        int blur=input.BlurFactor();
         progress(8);
-        return scale>1 ? Enhance(session,input,scale,progress,precise) : Cut(session,input,resolution,progress);
+        if(blur==1) return Pass(precise ?? path,input,scale,8,99);
+
+        // 모델은 넓게 퍼진 흐림을 원래 부드러운 면으로 본다. 잃는 것이 없는 크기까지 줄여 윤곽을 다시 만든다.
+        var small=input.Resize((input.W+blur/2)/blur,(input.H+blur/2)/blur);
+        bool enough=4>=blur*scale;
+        int first=enough?99:precise==null?30:50, plain=precise==null?first:14;
+        var sharp=Pass(path,small,4,8,plain);
+        if(precise!=null) sharp=Mix(sharp,Pass(precise,small,4,plain,first));
+        sharp=sharp.Resize(enough?input.W*scale:input.W,enough?input.H*scale:input.H);
+        if(enough) return KeepTone(KeepAlpha(sharp,input.Resize(sharp.W,sharp.H)),input,8*blur);
+        return KeepTone(Pass(path,KeepAlpha(sharp,input),scale,first,99),input,8*blur);
+    }
+
+    // 정밀 결과의 질감을 더하되, 눈동자처럼 아주 어두운 곳에는 없던 잔선이 생기지 않게 한다.
+    static Pixels Mix(Pixels plain,Pixels detail)
+    {
+        // 어두운 곳은 넓은 범위의 밝기로 판단한다.
+        var tone=plain.Resize(Math.Max(1,plain.W/12),Math.Max(1,plain.H/12)).Resize(plain.W,plain.H).Data;
+        for(int i=0;i<plain.Data.Length;i+=4)
+        {
+            float t=Math.Clamp((.114f*tone[i]+.587f*tone[i+1]+.299f*tone[i+2]-35)/55,0,1);
+            t=.6f*t*t*(3-2*t);
+            for(int c=0;c<3;c++) plain.Data[i+c]=Pixels.Byte(plain.Data[i+c]*(1-t)+detail.Data[i+c]*t);
+        }
+        return plain;
+    }
+
+    // 작게 줄인 그림에서는 모델이 넓은 면의 밝기와 색을 바꾸기도 하므로 원본의 값으로 되돌린다.
+    static Pixels KeepTone(Pixels color,Pixels source,int cell)
+    {
+        int w=Math.Max(1,source.W/cell), h=Math.Max(1,source.H/cell);
+        var want=source.Resize(w,h).Resize(color.W,color.H).Data;
+        var have=color.Resize(w,h).Resize(color.W,color.H).Data;
+        for(int i=0;i<color.Data.Length;i+=4)
+        {
+            if(want[i+3]==0) continue;
+            for(int c=0;c<3;c++) color.Data[i+c]=Pixels.Byte(color.Data[i+c]+want[i+c]-have[i+c]);
+        }
+        return color;
+    }
+
+    static Pixels KeepAlpha(Pixels color,Pixels source)
+    {
+        for(int i=0;i<color.Data.Length;i+=4)
+        {
+            if(color.Data[i+3]==0) Buffer.BlockCopy(source.Data,i,color.Data,i,3);
+            color.Data[i+3]=source.Data[i+3];
+        }
+        return color;
     }
 
     static float[] Predict(InferenceSession session,float[] data,int w,int h,int channels,int factor)
@@ -111,20 +177,34 @@ internal static class ModelInference
         return rgb;
     }
 
+    // 경계를 겹칠 수 없을 만큼 얇은 마지막 조각은 앞 조각에 합친다.
+    internal static List<(int Start,int End)> Tiles(int size)
+    {
+        const int block=192, thin=16;
+        var tiles=new List<(int,int)>();
+        for(int at=0;at<size;)
+        {
+            int end=size-at<block+thin ? size : at+block;
+            tiles.Add((at,end));
+            at=end;
+        }
+        return tiles;
+    }
+
     static Pixels Enhance(InferenceSession session, Pixels p,int scale,Action<int> progress,bool precise)
     {
         // All three networks natively produce 4x. Downsample two-by-two for the 2x comparison.
-        const int block=192;
         // 정밀 모델은 더 넓은 주변을 보므로 조각 경계를 겹쳐 이어 붙인다.
         int pad=precise?32:28, fade=precise?8:0;
         int factor=4/scale, width=p.W*scale;
         byte[] rgb=EdgeColors(p);
         Pixels output=p.Resize(width,p.H*scale);
-        int done=0, count=((p.W+block-1)/block)*((p.H+block-1)/block);
-        for(int top=0;top<p.H;top+=block)
-        for(int left=0;left<p.W;left+=block)
+        var columns=Tiles(p.W);
+        var rows=Tiles(p.H);
+        int done=0, count=columns.Count*rows.Count;
+        foreach(var (top,bottom) in rows)
+        foreach(var (left,right) in columns)
         {
-            int right=Math.Min(left+block,p.W), bottom=Math.Min(top+block,p.H);
             int x0=Math.Max(left-pad,0), y0=Math.Max(top-pad,0);
             int w=Math.Min(p.W,right+pad)-x0, h=Math.Min(p.H,bottom+pad)-y0;
             int plane=w*h;

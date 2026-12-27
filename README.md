@@ -6,8 +6,6 @@
 
 **[최신 버전 내려받기](https://github.com/bambada-lab/luna-capture/releases/latest)** (Windows 10, 11의 64비트용)
 
-> 내려받기 파일은 준비 중입니다. 다음 버전부터 이곳에 올립니다.
-
 ## 이런 때 좋아요
 
 - 문서나 메일의 첨부 용량 제한에 맞춰 **GIF와 동영상**을 만들어야 할 때

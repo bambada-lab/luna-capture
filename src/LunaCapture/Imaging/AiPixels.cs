@@ -69,6 +69,48 @@ internal sealed partial record Pixels(int W, int H, byte[] Data)
         return new(w,h,result);
     }
 
+    // 이미 흐리게 확대된 사진이면 줄여도 잃는 것이 없는 배율(2~4)을, 선명한 사진이면 1을 돌려준다.
+    public int BlurFactor()
+    {
+        if(Math.Min(W,H)<128) return 1;
+        for(int factor=4;factor>1;factor--)
+            if(SurvivesShrink(factor)) return factor;
+        return 1;
+    }
+
+    bool SurvivesShrink(int factor)
+    {
+        const int block=16;
+        var back=Resize((W+factor/2)/factor,(H+factor/2)/factor).Resize(W,H);
+        var counts=new int[256];
+        int total=0, columns=(W+block-1)/block;
+        var sums=new float[columns];
+        var used=new int[columns];
+        for(int y=0;y<H;y++)
+        {
+            for(int x=0;x<W;x++)
+            {
+                int i=(y*W+x)*4;
+                if(Data[i+3]!=255 || back.Data[i+3]!=255) continue;
+                float gap=Math.Abs(.114f*(Data[i]-back.Data[i])+.587f*(Data[i+1]-back.Data[i+1])+
+                    .299f*(Data[i+2]-back.Data[i+2]));
+                counts[Byte(gap)]++;
+                total++;
+                sums[x/block]+=gap;
+                used[x/block]++;
+            }
+            if((y+1)%block!=0 && y+1<H) continue;
+            // 흐린 사진 위의 작은 글자처럼 한 곳이라도 선명하면 줄이지 않는다.
+            for(int x=0;x<columns;x++)
+                if(used[x]>=block*block/2 && sums[x]>5*used[x]) return false;
+            Array.Clear(sums);
+            Array.Clear(used);
+        }
+        int sharp=0;
+        for(int i=7;i<counts.Length;i++) sharp+=counts[i];
+        return total>0 && sharp<=total*.005;
+    }
+
     // 확대한 결과의 윤곽과 질감을 밝기에서만 약하게 살린다. 잔잔한 노이즈는 거의 건드리지 않는다.
     public void Sharpen(int scale)
     {

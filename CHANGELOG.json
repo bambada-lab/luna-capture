@@ -1,5 +1,20 @@
 [
   {
+    "version": "1.4.19",
+    "date": "2026-12-27",
+    "commits": [],
+    "changes": [
+      "특정 크기의 사진에서 정밀 화질 개선이 멈추던 문제 수정",
+      "흐린 사진의 화질 개선 결과를 더 선명하게 개선",
+      "화질 개선 안내 문구 개선"
+    ],
+    "changesEn": [
+      "Fixed detailed enhance stopping on some picture sizes",
+      "Sharper enhance results for blurry pictures",
+      "Clearer enhance guidance"
+    ]
+  },
+  {
     "version": "1.4.17",
     "date": "2026-12-25",
     "commits": [],

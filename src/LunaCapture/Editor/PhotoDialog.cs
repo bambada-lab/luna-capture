@@ -10,7 +10,7 @@ internal enum PhotoTool { Cutout = 43, Enhance = 44 }
 internal sealed partial class PhotoDialog(PhotoTool tool, string target, int width, int height,
     bool region, bool layer, bool mask) : PanelWindow
 {
-    const int W = 462, H = 350;
+    const int W = 462, H = 372;
     int _scale = tool == PhotoTool.Enhance ? 2 : 1;
     bool _precise;
     int _result;
@@ -71,6 +71,7 @@ internal sealed partial class PhotoDialog(PhotoTool tool, string target, int wid
                 T("복사하거나 저장하면 개선된 해상도가 유지돼요.", "Copies and saved files keep the higher resolution."), 180);
             Line(_precise ? T("사진의 털이나 머리카락 결을 살려요. 기본보다 10배쯤 오래 걸려요.", "Keeps fur and hair detail. Takes about 10 times longer.") :
                 T("빠르고 글자가 있는 화면에 잘 맞아요. 작은 글자는 확인해 주세요.", "Fast and good for screens with text. Check small text."), 202);
+            Line(T("아주 작거나 많이 흐린 얼굴은 되살리기 어려워요.", "Very small or very blurry faces are hard to bring back."), 224);
         }
         else
         {
