@@ -8,6 +8,8 @@
 
 ## 설치와 업데이트
 
+[Microsoft Store](https://apps.microsoft.com/detail/9NGT6GSDSMHR)에서 설치하면 설치와 업데이트, 제거를 Windows가 처리합니다. 아래는 GitHub에서 받은 파일로 설치할 때의 설명입니다.
+
 1. 최신 Release의 `LunaCapture-버전.zip`을 풀고 `LunaCapture.exe`를 실행합니다.
 2. 설치를 선택하면 현재 사용자 계정에 설치됩니다. 관리자 권한은 필요하지 않습니다.
 3. 처음 실행하면 캡처 방법과 저장 위치를 알려 주는 창이 한 번 열립니다. 트레이의 **사용 안내**에서 다시 볼 수 있습니다. 이 창에서 **Windows 시작 시 자동 실행**을 켜고 끌 수 있습니다. 이미 실행 중일 때 앱을 다시 열어도 같은 창이 열립니다.

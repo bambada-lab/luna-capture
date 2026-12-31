@@ -4,7 +4,7 @@
 
 ![캡처한 화면에 번호, 화살표, 말풍선을 넣은 LunaCapture 편집 창](docs/images/editor.png)
 
-**[최신 버전 내려받기](https://github.com/bambada-lab/luna-capture/releases/latest)** (Windows 10, 11의 64비트용)
+**[Microsoft Store에서 무료로 받기](https://apps.microsoft.com/detail/9NGT6GSDSMHR)** (Windows 10, 11의 64비트용)
 
 ## 이런 때 좋아요
 
@@ -25,13 +25,19 @@ LunaCapture는 GIF가 용량 제한에 걸려 문서에 올라가지 않는 불�
 
 ## 설치
 
-1. [최신 버전](https://github.com/bambada-lab/luna-capture/releases/latest)에서 `LunaCapture-버전.zip`을 받아 압축을 풉니다.
+1. [Microsoft Store](https://apps.microsoft.com/detail/9NGT6GSDSMHR)에서 **설치**를 누릅니다.
+2. LunaCapture를 실행합니다. 작업 표시줄 오른쪽 아래에 보라색 달 아이콘이 생기면 준비가 끝났습니다.
+
+새 버전은 Microsoft Store가 업데이트합니다. Store판을 제거하면 캡처 기록과 설정도 함께 지워질 수 있으니 필요한 캡처는 먼저 파일로 저장해 주세요.
+
+### Store 없이 설치하기
+
+1. [GitHub의 최신 버전](https://github.com/bambada-lab/luna-capture/releases/latest)에서 `LunaCapture-버전.zip`을 받아 압축을 풉니다.
 2. `LunaCapture.exe`를 실행하고 **설치하기**를 누릅니다. 관리자 권한은 필요하지 않습니다.
-3. 작업 표시줄 오른쪽 아래에 보라색 달 아이콘이 생기면 준비가 끝났습니다.
 
-파란색 **Windows의 PC 보호** 창이 나타날 수 있습니다. 아직 유료 게시자 서명을 적용하지 않아 나오는 안내입니다. 이 저장소에서 받은 파일인지 확인한 뒤 **추가 정보 → 실행**을 누르세요.
+파란색 **Windows의 PC 보호** 창이 나타날 수 있습니다. 이 파일에는 유료 게시자 서명을 적용하지 않아 나오는 안내입니다. 이 저장소에서 받은 파일인지 확인한 뒤 **추가 정보 → 실행**을 누르세요.
 
-설치한 뒤에는 새 버전을 자동으로 받습니다. 열린 작업이 있으면 마칠 때까지 기다렸다가 적용합니다.
+이 방법으로 설치하면 앱이 새 버전을 자동으로 받습니다. 열린 작업이 있으면 마칠 때까지 기다렸다가 적용합니다. GitHub에 새 버전이 먼저 올라오고 Store에는 심사를 거친 뒤 올라옵니다.
 
 ## 기본 사용법
 

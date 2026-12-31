@@ -43,7 +43,7 @@ Get-ChildItem Cert:\LocalMachine\TrustedPeople | Where-Object Subject -eq 'CN=Lu
 2. **제품 ID** 화면의 값을 `store/identity.json`에 옮긴다. `Package/Identity/Name`은 `name`, `Package/Identity/Publisher`는 `publisher`, `Package/Properties/PublisherDisplayName`은 `publisherDisplayName`이다. `ready`를 `true`로 바꾼다. 2026-12-25에 마쳤다(Store ID `9NGT6GSDSMHR`). 파트너 센터에서 게시자 이름을 바꾸면 제품 ID 화면의 값을 다시 확인해 옮긴다. 시험용 파일은 이 값 대신 `LunaCapture.Test`로 만든다.
 3. `./store/pack.ps1`로 만든 MSIX를 올린다.
 4. 한국어(대한민국) 목록에 [소개 글](../store/listing.md)과 `store/screenshots`의 이미지를 넣고, 영어(미국) 목록에 [영어 소개 글](../store/listing.en.md)과 `store/screenshots/en`의 이미지를 넣어 제출한다. 설치 파일을 먼저 올려야 언어 목록이 생긴다. 앱 데이터를 OneDrive에 자동 백업하는 선택은 끈다. 캡처 기록이 외부로 나가지 않아야 한다.
-5. 공개되면 `site/index.html`과 README의 내려받기 주소를 Store로 바꾼다.
+5. 공개되면 `site/index.html`과 README의 내려받기 주소를 Store로 바꾼다. [Store 페이지](https://apps.microsoft.com/detail/9NGT6GSDSMHR)는 2026-12-31에 열렸고 README는 바꿨다.
 
 게시한 뒤에는 `StorePackage.OpenUpdates`로 여는 Store 화면과 자동 실행을 실제 Store 설치본에서 다시 확인한다. 이후 버전은 GitHub 배포를 마친 뒤 같은 버전으로 MSIX를 만들어 올린다.
 

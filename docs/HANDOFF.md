@@ -14,7 +14,7 @@
 
 ## 1.4.20 스토어 재제출 전 수정
 
-- 2026-12-27에 GitHub에 공개했다. Store에는 아직 제출하지 않았다.
+- 2026-12-27에 GitHub에 공개했다. Store에는 2026-12-31에 업데이트로 제출했다.
 - `WelcomeWindow` 아래쪽에 자동 실행 스위치가 있다. 상태를 읽지 못하면 숨긴다. 설정 창과 함께 `StartupRegistration.Toggle`을 쓴다. 사용자가 직접 켜야 하며 기본값은 꺼짐이다.
 - 이미 실행 중일 때 다시 실행하면 `Installer.ShowRunningGuide`가 `TrayApp.ShowGuide` 메시지를 보내 사용 안내를 연다. 캡처나 녹화 중이거나 예전 버전이 실행 중이면 이전처럼 알림을 보인다.
 - 투명한 이미지는 `PNG`와 CF_DIBV5에는 투명도를 남기고 CF_DIB와 CF_BITMAP은 흰 배경에 합쳐 클립보드에 넣는다. CF_BITMAP을 빼면 Windows가 CF_DIBV5로 대신 만들어 배경이 다시 검게 나온다. 불투명한 이미지는 전처럼 CF_DIB만 넣는다.
@@ -68,7 +68,7 @@
 
 - 1.4.14와 같은 기능의 실행 파일을 MSIX로 묶는다. 차이, 만드는 방법, 검사 결과는 [STORE.md](STORE.md)에 있다. 공개된 1.4.14 실행 파일에는 Store용 코드가 없으므로 Store판은 이 변경이 들어간 소스에서 새로 빌드한다.
 - `Services/StorePackage.cs`가 Store판인지 구분하고 `TrayApp.Store.cs`가 예전 설치본 정리를 한 번 안내한다. 자동 실행은 `StartupRegistration`이 Windows 시작 작업으로 넘긴다.
-- 2026-12-25에 앱 이름 `LunaCapture`를 예약하고 `store/identity.json`에 제품 ID 값을 넣었다. Store에 제출하지 않았다. 2027-03-25 전에 제출하지 않으면 예약이 풀린다.
+- 2026-12-25에 앱 이름 `LunaCapture`를 예약하고 `store/identity.json`에 제품 ID 값을 넣었다. 2026-12-31에 1.4.17이 [Store에 공개](https://apps.microsoft.com/detail/9NGT6GSDSMHR)됐다.
 - 소개 글은 `store/listing.md`, 홈페이지 초안은 `site/`에 있다.
 
 ## 1.4.14 첫 실행 안내, JPG 저장, 오류 기록 복사
