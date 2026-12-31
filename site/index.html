@@ -3,16 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LunaCapture</title>
-<meta name="claude:search" content="LunaCapture 소개 홈페이지. 이미지, GIF, 동영상 캡처와 편집을 한 앱에서 하는 Windows용 무료 도구를 소개한다. GIF와 동영상을 첨부 용량 제한에 맞춰 녹화하는 목표 용량 기능을 직접 눌러 볼 수 있다. 막대를 끌어 배경 제거와 화질 개선 전후를 비교하고 배경색을 바꿔 볼 수 있다. 라벤더와 노란색 바탕에 앱 화면을 크게 보여 주는 제품 소개, 랜딩 페이지.">
+<title>LunaCapture, 무료 화면 캡처와 녹화 앱</title>
+<meta name="claude:search" content="LunaCapture 소개 홈페이지. 이미지, GIF, 동영상 캡처와 편집을 한 앱에서 하는 Windows용 무료 도구를 소개한다. GIF와 동영상을 첨부 용량 제한에 맞춰 녹화하는 목표 용량 기능을 직접 눌러 볼 수 있다. 앱에서 게임 화면에 번호와 네모를 그리는 움직이는 그림과, AI에게 고칠 곳을 알려 주는 예시가 있다. 막대를 끌어 배경 제거와 화질 개선 전후를 비교하고 배경색을 바꿔 볼 수 있다. 라벤더와 남색, 노란색 바탕에 앱 화면을 크게 보여 주는 제품 소개, 랜딩 페이지.">
 <meta name="description" content="GIF와 동영상을 원하는 용량에 맞춰 녹화하고, 이미지 캡처와 편집까지 광고 없이 쓰는 Windows용 무료 올인원 캡처 앱">
 <meta property="og:title" content="LunaCapture">
 <meta property="og:description" content="GIF와 동영상을 원하는 용량에 맞춰 녹화하고, 이미지 캡처와 편집까지 광고 없이 쓰는 무료 올인원 캡처 앱">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bambada-lab.github.io/luna-capture/">
+<meta property="og:image" content="https://bambada-lab.github.io/luna-capture/share.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://bambada-lab.github.io/luna-capture/">
 <link rel="icon" href="icon.png">
 <style>
 @font-face{font-family:Luna;src:url(luna-regular.woff2) format("woff2");font-weight:400}
 @font-face{font-family:Luna;src:url(luna-bold.woff2) format("woff2");font-weight:700}
-:root{color-scheme:light dark;--sky:light-dark(#c9cffa,#272544);--bg:light-dark(#fff,#17161f);--ink:light-dark(#191724,#f3f2fa);--soft:light-dark(#514e63,#b9b6cb);--line:light-dark(#d9d8e4,#3d3b4e);--sun:light-dark(#ffd65c,#4a3a10);--mark:#e5383b;--btn:light-dark(#191724,#f3f2fa);--btnink:light-dark(#fff,#191724)}
+:root{color-scheme:light dark;--sky:light-dark(#c9cffa,#272544);--bg:light-dark(#fff,#17161f);--ink:light-dark(#191724,#f3f2fa);--soft:light-dark(#514e63,#b9b6cb);--line:light-dark(#d9d8e4,#3d3b4e);--sun:light-dark(#ffd65c,#4a3a10);--mark:#e5383b;--btn:light-dark(#191724,#f3f2fa);--btnink:light-dark(#fff,#191724);--night:light-dark(#201c3d,#0e0c1c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -24,7 +30,8 @@ h1{font-size:clamp(36px,5.4vw,52px);line-height:1.16;letter-spacing:-.025em}
 h2{font-size:clamp(28px,4vw,42px);line-height:1.25;letter-spacing:-.02em}
 h3{font-size:21px;line-height:1.4}
 .wrap{max-width:1200px;margin:auto;padding-inline:max(16px,4vw)}
-section{padding-block:clamp(56px,8vw,104px)}
+section{padding-block:clamp(52px,7vw,92px)}
+#size{padding-bottom:clamp(28px,3.5vw,46px)}#capture{padding-top:clamp(28px,3.5vw,46px)}
 .lead{margin-top:14px;font-size:18px;max-width:36em;color:var(--soft)}
 header{background:var(--sky)}
 nav{display:flex;align-items:center;gap:4px 22px;padding-block:16px;flex-wrap:wrap}
@@ -56,8 +63,20 @@ nav a{text-decoration:none;padding-block:9px}nav b{display:flex;align-items:cent
 .track{display:block;height:8px;border-radius:4px;background:#3b3b46;margin:9px 0;overflow:hidden}.track i{display:block;height:100%;width:100%;border-radius:4px;background:#8b7cf6;transform:scaleX(0);transform-origin:left}
 .live p{color:#bbbdcd;font-size:14px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(18px,2.6vw,34px);margin-top:44px}
-.three img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top;border-radius:8px;border:1px solid var(--line);margin-bottom:18px}
+.three img{width:100%;aspect-ratio:15/8;object-fit:cover;object-position:left top;border-radius:8px;border:1px solid var(--line);margin-bottom:18px}
+.three div:last-child img{object-position:left bottom}
 .three p,.tools p{color:var(--soft);margin-top:6px}
+.ai{background:var(--night);color:#f5f5fa}.ai .lead{color:#c9c6e2}
+.ask{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(24px,3.4vw,44px);align-items:center;margin-top:40px}
+.ai img{width:100%;border-radius:10px}
+.say{background:#f5f5fa;color:#191724;border-radius:16px 16px 4px 16px;padding:18px 20px}.say p+ol{margin-top:10px}
+.say ol{margin:0;padding:0;list-style:none}.say li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:11px;padding-block:7px;line-height:1.5}
+.ai em{font-style:normal;font-weight:700;font-size:15px;line-height:26px;width:26px;height:26px;text-align:center;background:var(--mark);color:#fff;border-radius:3px;display:inline-block}
+.reply{margin-top:12px;background:#393361;border-radius:16px 16px 16px 4px;padding:16px 20px}
+.who{font-size:14px;color:#c9c6e2;margin:0 4px 6px}.say+.who{margin-top:18px}.who.me{text-align:right}
+.also{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(24px,3.4vw,44px);margin-top:clamp(40px,5vw,64px)}
+.also h3{margin-top:18px}.also p{margin-top:8px;color:#c9c6e2}.also q{display:block;color:#f5f5fa;margin-top:8px;quotes:"“" "”"}.also em{font-size:14px;line-height:23px;width:23px;height:23px;margin-inline:1px 3px}
+.ai .note{color:#c9c6e2;max-width:none;margin-top:36px}
 .sun{background:var(--sun)}.sun .lead{color:inherit}
 .magic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .magic+.magic{margin-top:clamp(56px,8vw,104px)}
@@ -87,20 +106,19 @@ dt{font-weight:700}
 kbd{font:inherit;font-weight:700;font-size:15px;background:var(--bg);border-radius:5px;padding:3px 8px;white-space:nowrap}
 .end .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
 footer{padding-block:24px;font-size:15px;border-top:1px solid var(--line)}footer .wrap{display:flex;flex-wrap:wrap;gap:2px 22px}footer a{padding-block:9px}footer span{margin-right:auto;padding-block:9px}
-@media(max-width:860px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){nav a:last-child{display:none}nav b{width:100%}.three,.magic,.fit,.again,.start .wrap,.end .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.ask,.fit{grid-template-columns:minmax(0,1fr)}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){nav a:last-child{display:none}nav b{width:100%}.three,.magic,.fit,.again,.ask,.also,.start .wrap,.end .wrap{grid-template-columns:minmax(0,1fr)}.stage img{aspect-ratio:5/4;object-fit:cover;object-position:74% 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<!-- Store에 공개되면 내려받기 주소와 문구 두 곳을 Microsoft Store로 바꾼다. -->
 <header>
   <div class="wrap">
-    <nav><b><img src="icon.png" alt="" width="32" height="32">LunaCapture</b><a href="#size">목표 용량</a><a href="#capture">캡처</a><a href="#photo">사진 도구</a><a href="#edit">편집</a><a href="https://github.com/bambada-lab/luna-capture/blob/main/docs/USAGE.md">자세한 설명</a></nav>
+    <nav><b><img src="icon.png" alt="" width="32" height="32">LunaCapture</b><a href="#size">목표 용량</a><a href="#capture">캡처</a><a href="#ai">AI 활용</a><a href="#photo">사진 도구</a><a href="#edit">편집</a><a href="https://github.com/bambada-lab/luna-capture/blob/main/docs/USAGE.md">자세한 설명</a></nav>
     <div class="top">
       <h1>캡처, 녹화, 편집까지<br>앱 하나로 끝내세요</h1>
-      <p>이미지, GIF, 동영상으로 담고 그 자리에서 바로 편집하세요. <b>GIF와 동영상은 원하는 파일 용량을 정해 녹화할 수 있어요.</b> 실무에서 자주 쓰는 기능을 광고 없이 마음껏 쓸 수 있는 무료 올인원 캡처 앱입니다.</p>
-      <div class="get"><a class="btn" href="https://github.com/bambada-lab/luna-capture/releases/latest">무료로 내려받기</a><span>Windows 10, 11 64비트. 가입도 필요 없어요.</span></div>
+      <p>이미지, GIF, 동영상으로 담고 그 자리에서 바로 편집하세요. <b>GIF와 동영상은 원하는 파일 용량을 정해 녹화할 수 있어요.</b> 광고 없이 쓰는 무료 올인원 캡처 앱입니다.</p>
+      <div class="get"><a class="btn" href="https://apps.microsoft.com/detail/9NGT6GSDSMHR">Microsoft Store에서 무료로 받기</a><span>Windows 10, 11 64비트. 가입하지 않아도 돼요.</span></div>
     </div>
     <div class="stage"><img src="editor.webp" width="1604" height="952" alt="캡처한 회의실 예약 화면에 번호, 화살표, 말풍선을 넣고 연락처를 모자이크로 가린 편집 창"></div>
   </div>
@@ -132,12 +150,30 @@ footer{padding-block:24px;font-size:15px;border-top:1px solid var(--line)}footer
 </div></section>
 <section id="capture"><div class="wrap">
   <h2>이미지도, GIF도, 동영상도 같은 방법으로</h2>
-  <p class="lead">PrtSc를 누르고 담을 곳을 끄세요. Tab을 누르면 녹화로 바뀝니다.</p>
+  <p class="lead">PrtSc를 누르고 담을 곳을 드래그하세요. Tab을 누르면 녹화로 바뀝니다.</p>
   <div class="three">
     <div><img src="capture.webp" width="1240" height="660" alt="캡처할 부분만 밝게 선택한 화면"><h3>이미지</h3><p>드래그한 부분, 창 하나, 전체 화면을 찍습니다. 찍자마자 복사되니 대화창에 바로 붙여 넣으세요.</p></div>
     <div><picture><source srcset="record-still.webp" media="(prefers-reduced-motion:reduce)"><img src="record.webp" width="900" height="477" alt="회의실 시간을 고르고 예약하는 과정을 담은 움직이는 예시"></picture><h3>GIF</h3><p>클릭 순서처럼 짧은 동작을 보여 줄 때 좋아요. 목표 용량을 정해 녹화하고, 필요한 구간과 화면만 남길 수 있습니다.</p></div>
     <div><picture><source srcset="video-still.webp" media="(prefers-reduced-motion:reduce)"><img src="video.webp" width="720" height="450" alt="달리는 기차 영상을 빨간 테두리 안에서 녹화하는 예시"></picture><h3>동영상</h3><p>PC 소리나 선택한 앱의 소리, 마이크를 함께 담아 MP4로 저장합니다. 목표 용량을 정하면 화질을 알아서 맞춰요.</p></div>
   </div>
+</div></section>
+<section id="ai" class="ai"><div class="wrap">
+  <h2>AI에게는 번호를 붙여 보여 주세요</h2>
+  <p class="lead">“왼쪽 위에 있는 그거”라고 길게 설명하지 않아도 됩니다. 번호 도구로 고칠 곳을 드래그하면 네모와 번호가 함께 생겨요. 완료를 누르면 복사되니 붙여 넣고 번호로 이야기하세요.</p>
+  <div class="ask">
+    <picture><source srcset="ai-game-still.webp" media="(prefers-reduced-motion:reduce)"><img src="ai-game.webp" width="1164" height="781" alt="LunaCapture 편집 창에서 토끼가 뛰는 게임 화면에 번호와 네모를 차례로 그리는 움직이는 예시. 높은 발판에 1번, 구름에 묻힌 체력 표시에 2번, 글자가 잘린 버튼에 3번 네모를 표시한다"></picture>
+    <div>
+      <p class="who me">나</p>
+      <div class="say"><p>게임 화면에서 세 군데만 고쳐 줘.</p><ol><li><em>1</em><span>점프해도 이 발판에 닿지 않아. 조금 낮춰 줘.</span></li><li><em>2</em><span>체력이 구름에 묻혀서 안 보여.</span></li><li><em>3</em><span>버튼 글자가 잘렸어.</span></li></ol></div>
+      <p class="who">AI</p>
+      <div class="reply"><p>1번 발판을 점프 높이에 맞춰 낮추고, 2번 체력 뒤에는 어두운 바탕을 깔게요. 3번 버튼은 글자가 다 보이도록 넓히겠습니다.</p></div>
+    </div>
+  </div>
+  <div class="also">
+    <div><img loading="lazy" src="ai-web.webp" width="880" height="560" alt="빵집 홈페이지 화면. 혼자 길쭉한 상품 카드에 1번, 흐릿한 예약 버튼에 2번 네모를 표시했다"><h3>홈페이지와 앱 화면 다듬기</h3><q><em>1</em>번 카드 높이를 옆과 맞추고, <em>2</em>번 버튼은 글자가 잘 보이게 바꿔 줘.</q></div>
+    <div><img loading="lazy" src="ai-error.webp" width="880" height="560" alt="설치 오류 창. 오류 코드에 1번, 강제로 계속 버튼에 2번 네모를 표시하고 계정은 모자이크로 가렸다"><h3>모르는 오류 물어보기</h3><q><em>1</em>번 오류는 왜 생겼어? <em>2</em>번을 눌러도 괜찮아?</q><p>계정이나 이름은 모자이크로 가린 뒤 보내세요.</p></div>
+  </div>
+  <p class="note">화면과 대화는 설명을 위해 만든 예시이고, 번호와 네모, 모자이크는 LunaCapture로 넣었습니다. 이미지를 붙여 넣을 수 있는 AI 서비스에서 쓸 수 있으며, 앱 안에 AI 대화 기능이 있는 것은 아닙니다.</p>
 </div></section>
 <section id="photo" class="sun"><div class="wrap">
   <div class="magic">
@@ -153,14 +189,14 @@ footer{padding-block:24px;font-size:15px;border-top:1px solid var(--line)}footer
 </div></section>
 <section id="edit"><div class="wrap">
   <h2>다른 프로그램을 열지 않고 바로 편집</h2>
-  <p class="lead">캡처하면 편집 창이 열립니다. 업무에서 자주 하는 작업을 한곳에 모았어요.</p>
+  <p class="lead">캡처하면 편집 창이 바로 열립니다. 설명하고, 가리고, 합치는 일을 한곳에서 끝내세요.</p>
   <div class="tools" id="tools"></div>
   <div class="again"><div><h2>어제 만든 이미지도 다시 고치기</h2><p class="lead">캡처 기록에서 열면 넣어 둔 글자와 도형을 하나씩 옮기고 고칠 수 있습니다. 이미지를 잘라내거나 배경을 지워도 원본은 따로 남아요.</p></div><img loading="lazy" src="history.webp" width="860" height="430" alt="지난 캡처 세 장이 보이는 캡처 기록 창"></div>
 </div></section>
 <section class="start"><div class="wrap">
   <div><h2>단축키 다섯 개면 충분해요</h2><p class="lead">다른 키가 편하면 설정에서 바꿀 수 있습니다.</p></div>
   <dl>
-    <div><dt>화면 일부 캡처</dt><dd><kbd>PrtSc</kbd> 누르고 끌기</dd></div>
+    <div><dt>화면 일부 캡처</dt><dd><kbd>PrtSc</kbd> 누르고 드래그</dd></div>
     <div><dt>GIF, 동영상 녹화</dt><dd><kbd>PrtSc</kbd> 다음 <kbd>Tab</kbd></dd></div>
     <div><dt>전체 화면 캡처</dt><dd><kbd>PrtSc</kbd> 다음 <kbd>Enter</kbd></dd></div>
     <div><dt>같은 위치 다시 캡처</dt><dd><kbd>Ctrl+PrtSc</kbd></dd></div>
@@ -169,7 +205,7 @@ footer{padding-block:24px;font-size:15px;border-top:1px solid var(--line)}footer
 </div></section>
 <section class="end"><div class="wrap">
   <div><h2>광고도, 가입도 없이 무료예요</h2><p class="lead">캡처한 이미지와 녹화 파일은 외부로 보내지 않고, 사용 통계도 모으지 않습니다. <a href="https://github.com/bambada-lab/luna-capture/blob/main/PRIVACY.md">개인정보 처리방침</a></p></div>
-  <div class="get"><a class="btn" href="https://github.com/bambada-lab/luna-capture/releases/latest">무료로 내려받기</a><a href="https://github.com/bambada-lab/luna-capture#설치">설치 방법</a></div>
+  <div class="get"><a class="btn" href="https://apps.microsoft.com/detail/9NGT6GSDSMHR">Microsoft Store에서 무료로 받기</a><a href="https://github.com/bambada-lab/luna-capture/blob/main/docs/USAGE.md">사용법 보기</a></div>
 </div></section>
 </main>
 <footer><div class="wrap"><span>LunaCapture</span><a href="https://github.com/bambada-lab/luna-capture">GitHub</a><a href="https://github.com/bambada-lab/luna-capture/issues">오류 신고</a><a href="https://github.com/bambada-lab/luna-capture/blob/main/LICENSE">MIT 라이선스</a><a href="https://github.com/bambada-lab/luna-capture/blob/main/THIRD-PARTY-NOTICES.md">오픈소스 고지</a></div></footer>
