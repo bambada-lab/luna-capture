@@ -2,6 +2,8 @@
 
 이미지, GIF, 동영상 캡처부터 편집까지 광고 없이 쓰는 Windows용 무료 올인원 캡처 앱입니다. GIF와 동영상은 **원하는 파일 용량을 정해** 녹화할 수 있습니다.
 
+**[홈페이지에서 둘러보기](https://bambada-lab.github.io/luna-capture/)**
+
 ![캡처한 화면에 번호, 화살표, 말풍선을 넣은 LunaCapture 편집 창](docs/images/editor.png)
 
 **[Microsoft Store에서 무료로 받기](https://apps.microsoft.com/detail/9NGT6GSDSMHR)** (Windows 10, 11의 64비트용)
